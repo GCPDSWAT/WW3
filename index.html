@@ -15,7 +15,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #050a14;
+            background-color: #061224;
             font-family: 'Inter', sans-serif;
             color: #f8fafc;
         }
@@ -30,10 +30,10 @@
             z-index: 1;
         }
         .glass-panel {
-            background: rgba(9, 15, 29, 0.84);
+            background: rgba(9, 15, 29, 0.85);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            border: 1px solid rgba(56, 189, 248, 0.28);
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
         }
         .btn-tactical {
@@ -89,14 +89,14 @@
     <div id="target-labels-layer"></div>
 
     <!-- HANGAR / HOME SCREEN OVERLAY -->
-    <div id="hangar-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-5 bg-slate-950/55 backdrop-blur-sm overflow-y-auto">
+    <div id="hangar-overlay" class="fixed inset-0 z-30 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div class="glass-panel rounded-2xl w-full max-w-6xl p-4 sm:p-6 flex flex-col gap-4 border border-sky-400/35">
             <!-- Top Header Bar -->
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono-tech text-[11px] font-bold">GLOBAL COMMAND v3.8</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-tech text-[11px] font-bold">100 JETS • 100 TANKS • 50 SHIPS</span>
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-300 font-mono-tech text-[11px] font-bold">GLOBAL COMMAND v5.0</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-mono-tech text-[11px] font-bold">100 JETS • 100 TANKS • 50 SHIPS • 50 SUBS</span>
                     </div>
                     <h1 class="font-tactical text-2xl sm:text-3xl font-black tracking-wider text-white mt-1">
                         WW 3 — <span class="text-sky-400">GLOBAL TACTICAL WARFARE</span>
@@ -108,24 +108,24 @@
                         <span class="text-xs text-slate-400">SILVER LIONS:</span>
                         <span id="lobby-credits" class="font-mono-tech text-sm font-extrabold text-amber-400">$2,500</span>
                     </div>
-                    <button id="btn-lobby-grant" class="btn-tactical px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" title="Claim Defense Grant">
-                        +$2,500
+                    <button id="btn-lobby-grant" class="btn-tactical px-3 py-2 rounded-xl text-xs font-bold text-white cursor-pointer" title="Claim Free $5,000 Silver Lions">
+                        💰 FREE +$5,000
                     </button>
                     <button id="btn-open-disasters" class="glass-panel hover:bg-slate-800 px-3 py-2 rounded-xl text-xs font-bold text-amber-300 border border-amber-400/45 cursor-pointer">
                         🌪 DISASTERS (50)
                     </button>
                     <button id="btn-open-gamelib" class="glass-panel hover:bg-slate-800 px-3 py-2 rounded-xl text-xs font-bold text-sky-300 border border-sky-400/40 cursor-pointer">
-                        📖 GAME LIBRARY
+                        📖 MANUAL
                     </button>
                 </div>
             </div>
 
             <!-- Main Hangar Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- Left Column: Live 3D Hangar Turntable & Theater Selector -->
+                <!-- Left Column: Live 3D Hangar Turntable, Livery Swatches & Theater Selector -->
                 <div class="lg:col-span-5 flex flex-col gap-3">
                     <!-- 3D Vehicle Showcase Stage -->
-                    <div class="relative rounded-xl overflow-hidden border border-sky-400/35 bg-slate-950/90 h-56 sm:h-64">
+                    <div class="relative rounded-xl overflow-hidden border border-sky-400/35 bg-slate-950/90 h-56 sm:h-60">
                         <canvas id="hangar-preview-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
                         <div class="absolute top-2.5 left-2.5 bg-slate-950/80 border border-sky-400/35 px-2.5 py-1 rounded-lg text-[10px] font-mono-tech text-sky-300">
                             3D HANGAR INSPECTION
@@ -145,6 +145,12 @@
                         </div>
                     </div>
 
+                    <!-- Tactical Livery / Color Scheme Swapper -->
+                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                        <span class="font-tactical text-[11px] uppercase tracking-wider text-amber-300 font-bold">🎨 Livery Camo:</span>
+                        <div id="livery-swatch-bar" class="flex items-center gap-1.5 flex-wrap"></div>
+                    </div>
+
                     <!-- Theater Selection -->
                     <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3">
                         <div class="flex items-center justify-between mb-2">
@@ -157,58 +163,62 @@
                     <!-- Flight Physics Mode -->
                     <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
                         <div class="flex items-center justify-between">
-                            <span class="font-tactical text-xs uppercase tracking-wider text-emerald-400 font-bold">2. Flight &amp; Control Mode</span>
-                            <span id="difficulty-badge" class="text-[11px] font-mono-tech text-emerald-300">ARCADE MOUSE-AIM</span>
+                            <span class="font-tactical text-xs uppercase tracking-wider text-emerald-400 font-bold">2. Control Difficulty</span>
+                            <span id="difficulty-badge" class="text-[11px] font-mono-tech text-emerald-300">EASY (+65% HP &amp; ASSIST)</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
                             <button id="btn-mode-easy" class="py-2 px-2.5 rounded-lg border text-xs font-bold cursor-pointer bg-emerald-500/20 border-emerald-400 text-emerald-200">
-                                ✈ EASY (MOUSE + KEYS)
+                                ✈ EASY (ASSISTED)
                             </button>
                             <button id="btn-mode-hard" class="py-2 px-2.5 rounded-lg border text-xs font-bold cursor-pointer bg-slate-950/70 border-slate-700 text-slate-400">
                                 🎯 HARD (SIM STICK)
                             </button>
                         </div>
-                        <p id="mode-desc-text" class="text-[11px] text-slate-400">Point your cursor or use W/A/S/D &amp; Arrows — your fighter banks and holds pitch cleanly.</p>
                     </div>
                 </div>
 
-                <!-- Right Column: Roster Browser & Squad Multiplayer -->
+                <!-- Right Column: Roster Browser & 8-Player Squad Party -->
                 <div class="lg:col-span-7 flex flex-col gap-3">
                     <!-- Category Tabs & Search -->
                     <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3 flex flex-col gap-2.5 flex-1">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
                                 <button id="tab-cat-jet" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white cursor-pointer">✈ JETS (100)</button>
                                 <button id="tab-cat-tank" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">🛡 TANKS (100)</button>
                                 <button id="tab-cat-ship" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">🚢 SHIPS (50)</button>
+                                <button id="tab-cat-sub" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">🔱 SUBS (50)</button>
                             </div>
                             <input id="roster-search" type="text" placeholder="Search unit # or name..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 w-44" />
                         </div>
 
-                        <div id="roster-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-56 overflow-y-auto custom-scroll pr-1"></div>
+                        <div id="roster-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
                     </div>
 
-                    <!-- Squad Co-Op Room Panel -->
-                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
+                    <!-- 8-Space Squad Party & Customizable Callsign Panel -->
+                    <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3 flex flex-col gap-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-tactical text-xs uppercase tracking-wider text-cyan-400 font-bold">3. Squad Co-Op (Host-Only Start + Live Beacons)</span>
-                            <span id="lobby-role-badge" class="text-[11px] font-mono-tech text-emerald-400">HOST COMMANDER</span>
+                            <span class="font-tactical text-xs uppercase tracking-wider text-cyan-400 font-bold">3. 8-Player Squad Party (Host-Only Start + Beacons)</span>
+                            <span id="lobby-role-badge" class="text-[11px] font-mono-tech text-emerald-400 font-bold">HOST COMMANDER (1/8)</span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-                            <div class="sm:col-span-4 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
-                                <span class="text-[11px] text-slate-400">ROOM CODE:</span>
-                                <span id="lobby-room-code" class="font-mono-tech text-xs font-extrabold text-sky-300">WW3-7742</span>
-                                <button id="btn-copy-code" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">COPY</button>
+                            <div class="sm:col-span-4 flex items-center gap-1.5">
+                                <span class="text-[10px] font-mono-tech text-slate-400 shrink-0">NAME:</span>
+                                <input id="player-name-input" type="text" maxlength="16" placeholder="Your callsign..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-tech w-full focus:outline-none focus:border-sky-400" />
                             </div>
-                            <div class="sm:col-span-5 flex items-center gap-1.5">
-                                <input id="join-room-input" type="text" placeholder="Enter friend code..." class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white uppercase font-mono-tech w-full focus:outline-none focus:border-cyan-400" />
-                                <button id="btn-join-room" class="btn-tactical px-3 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer shrink-0">JOIN</button>
-                                <button id="btn-leave-room" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer shrink-0">LEAVE</button>
+                            <div class="sm:col-span-4 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 flex items-center justify-between gap-1">
+                                <span id="lobby-room-code" class="font-mono-tech text-[11px] font-extrabold text-sky-300 truncate">WW3-7742-9A</span>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button id="btn-new-code" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 cursor-pointer" title="Generate Unique Code">NEW</button>
+                                    <button id="btn-copy-code" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer">COPY</button>
+                                </div>
                             </div>
-                            <div class="sm:col-span-3 text-right">
-                                <span id="lobby-squad-list" class="text-[11px] font-mono-tech text-cyan-300">SOLO SQUAD (1/8)</span>
+                            <div class="sm:col-span-4 flex items-center gap-1.5">
+                                <input id="join-room-input" type="text" placeholder="Friend code..." class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white uppercase font-mono-tech w-full focus:outline-none focus:border-cyan-400" />
+                                <button id="btn-join-room" class="btn-tactical px-2.5 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer shrink-0">JOIN</button>
+                                <button id="btn-leave-room" class="hidden px-2 py-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-xs font-bold text-white cursor-pointer shrink-0">LEAVE</button>
                             </div>
                         </div>
+                        <div id="party-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
                     </div>
                 </div>
             </div>
@@ -216,7 +226,7 @@
             <!-- Launch Button Footer -->
             <div class="pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
                 <div class="text-xs text-slate-400">
-                    <span class="text-sky-400 font-semibold">Controls:</span> WASD/Arrows Move • <strong class="text-white">[E]/[Q]</strong> Elev/Flaps • <strong class="text-white">[1]</strong> Primary • <strong class="text-white">[2]</strong> Missile • <strong class="text-cyan-300">[F]</strong> Flares • <strong class="text-amber-300">[G]</strong> Disaster • <strong class="text-rose-300">[N]</strong> Nuke
+                    <span class="text-sky-400 font-semibold">Controls:</span> WASD/Arrows Move • <strong class="text-white">[E]/[Q]</strong> Elev/Surface/Dive • <strong class="text-white">[1]</strong> Primary/Torpedo • <strong class="text-white">[2]</strong> Missile • <strong class="text-cyan-300">[F]</strong> Flares • <strong class="text-amber-300">[G]</strong> Disaster • <strong class="text-rose-300">[N]</strong> Nuke
                 </div>
                 <button id="btn-deploy-battle" class="btn-tactical px-6 py-3 rounded-xl font-tactical text-base sm:text-lg font-extrabold tracking-wider uppercase text-white shadow-lg cursor-pointer w-full sm:w-auto">
                     ▶ LAUNCH COMBAT OPERATION
@@ -245,8 +255,9 @@
 
             <!-- Top Center: Incoming Fire Alert + Credits & Kills -->
             <div class="flex flex-col items-center gap-1.5">
-                <div class="glass-panel rounded-xl px-3.5 py-1.5 flex items-center gap-3 text-xs font-mono-tech pointer-events-auto">
+                <div class="glass-panel rounded-xl px-3.5 py-1.5 flex items-center gap-2.5 text-xs font-mono-tech pointer-events-auto">
                     <span class="text-amber-400 font-bold" id="hud-credits">$2,500</span>
+                    <button id="hud-btn-grant" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] cursor-pointer">+$5K</button>
                     <span class="text-slate-500">|</span>
                     <span class="text-emerald-400 font-bold">KILLS: <span id="hud-kills">0</span></span>
                     <span class="text-slate-500">|</span>
@@ -257,7 +268,7 @@
                 </div>
             </div>
 
-            <!-- Top Right: Disasters, Nuke Store, Library, Settings & Hangar -->
+            <!-- Top Right: Disasters, Nuke Store, Library, Camera & Hangar -->
             <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto">
                 <button id="hud-btn-disasters" class="bg-amber-600/90 hover:bg-amber-500 border border-amber-300/60 px-2.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 shadow cursor-pointer">
                     🌪 DISASTERS [<span id="hud-disaster-count">0</span>]
@@ -277,7 +288,7 @@
             </div>
         </div>
 
-        <!-- Center Dynamic Crosshairs (Cursor Aim Ring + True Bore-Sight Gun Reticle) -->
+        <!-- Center Dynamic Crosshairs -->
         <div id="center-reticle" class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
             <div class="w-11 h-11 rounded-full border-2 border-sky-400/75 flex items-center justify-center">
                 <div class="w-1.5 h-1.5 rounded-full bg-sky-300"></div>
@@ -311,7 +322,7 @@
                     <div class="flex items-center justify-between text-[11px] font-mono-tech text-slate-300 mt-1.5">
                         <span>HP: <strong id="hud-hp-text" class="text-emerald-400">1100</strong></span>
                         <span>SPD: <strong id="hud-speed-text" class="text-sky-300">82</strong> m/s</span>
-                        <span>ALT: <strong id="hud-alt-text" class="text-amber-300">140</strong>m</span>
+                        <span>ALT/DEPTH: <strong id="hud-alt-text" class="text-amber-300">140</strong>m</span>
                     </div>
                 </div>
             </div>
@@ -326,7 +337,7 @@
         </div>
     </div>
 
-    <!-- WAR THUNDER HIT-CAM / DAMAGE ANALYSIS POPUP -->
+    <!-- HIT-CAM / DAMAGE ANALYSIS POPUP -->
     <div id="hitcam-panel" class="hidden fixed right-4 top-20 z-25 glass-panel rounded-xl p-3 w-64 border border-amber-400/50 pointer-events-none">
         <div class="flex items-center justify-between border-b border-slate-800 pb-1 mb-1.5">
             <span id="hitcam-title" class="font-tactical text-xs font-extrabold text-amber-400">ARMOR PENETRATED</span>
@@ -341,12 +352,12 @@
         <div class="glass-panel rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden border border-amber-400/50">
             <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-900/85">
                 <div>
-                    <h2 class="font-tactical text-lg font-extrabold text-amber-300 tracking-wider uppercase">🌪 50 NATURAL DISASTERS ARSENAL (ALLIED IMMUNE)</h2>
-                    <p class="text-[11px] text-slate-400">Buy any of the 50 extreme weather &amp; geological disasters — they obliterate enemy units while leaving you &amp; your squad 100% unharmed!</p>
+                    <h2 class="font-tactical text-lg font-extrabold text-amber-300 tracking-wider uppercase">🌪 50 NATURAL DISASTERS ARSENAL (REALISTIC ~25% DAMAGE)</h2>
+                    <p class="text-[11px] text-slate-400">Unleash realistic Tsunamis, EF-5 Tornadoes, Meteor Strikes, Volcanoes &amp; Thunderstorms (~25% enemy structural damage, allied immune).</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <span id="disaster-modal-credits" class="font-mono-tech text-xs font-bold text-amber-400 bg-slate-950 px-2.5 py-1 rounded-lg border border-amber-500/30">$2,500</span>
-                    <button id="btn-disaster-grant" class="btn-tactical px-2.5 py-1 rounded-lg text-xs font-bold text-white cursor-pointer">+$2,500</button>
+                    <button id="btn-disaster-grant" class="btn-tactical px-2.5 py-1 rounded-lg text-xs font-bold text-white cursor-pointer">+$5,000</button>
                     <button id="btn-close-disasters" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer">✕ CLOSE</button>
                 </div>
             </div>
@@ -371,16 +382,16 @@
             </div>
             <div class="p-5 overflow-y-auto custom-scroll space-y-4 text-xs text-slate-300 leading-relaxed">
                 <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <h3 class="font-tactical text-sky-400 font-bold mb-1">✈ F-22A RAPTOR FLIGHT CONTROLS</h3>
-                    <p><strong>Easy Mode (Mouse-Aim + Pitch Hold):</strong> Move your mouse or use <strong>W/A/S/D &amp; Arrow Keys</strong>. Your fighter holds its climb/dive angle cleanly when you release keys, and <strong>[X]</strong> levels your wings immediately. Hold <strong>[Shift]</strong> for Afterburner or <strong>[Ctrl]</strong> for Airbrakes.</p>
+                    <h3 class="font-tactical text-sky-400 font-bold mb-1">✈ 100 JETS • 100 TANKS • 50 SHIPS • 50 SUBMARINES</h3>
+                    <p>Command distinct 3D aircraft (F-22A, F-35C, B-2 Spirit, SU-57, A-10C), tanks (Leopard 2A6, M1A2 Abrams, T-90M, Challenger 2, K2), warships (Arleigh Burke, Gerald R. Ford Carrier, Zumwalt, Iowa, Ticonderoga), and 50 attack submarines (Virginia, Seawolf, Ohio, Astute, Yasen-M) with custom camo paint schemes!</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <h3 class="font-tactical text-emerald-400 font-bold mb-1">🛡 AMPHIBIOUS TANKS &amp; 50-SHIP NAVAL FLEET</h3>
-                    <p>Drive Leopard 2A6 tanks across islands or straight into the rolling ocean waves with realistic splash wakes and buoyancy. Aim your 360° tank turret or dual 5-inch naval guns with your mouse cursor and fire with <strong>[Space]</strong>, <strong>[1]</strong>, or <strong>[2]</strong>.</p>
+                    <h3 class="font-tactical text-cyan-400 font-bold mb-1">🔱 SUBMARINE DIVING &amp; HOMING TORPEDOES</h3>
+                    <p>When piloting a submarine, press <strong>[Q]</strong> to dive deep beneath the translucent caustic ocean waves and <strong>[E]</strong> to surface to periscope depth. Press <strong>[1]</strong> or <strong>[Space]</strong> to launch Mk-48 ADCAP homing torpedoes with bubbling cavitation wakes.</p>
                 </div>
                 <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <h3 class="font-tactical text-amber-400 font-bold mb-1">🌪 50 NATURAL DISASTERS &amp; COUNTERMEASURE FLARES</h3>
-                    <p>Purchase any of the <strong>50 Natural Disasters</strong> (Mega-Tsunamis, EF-5 Tornadoes, Meteor Showers, Magma Eruptions, Hyper-Ion Thunderstorms) and press <strong>[G]</strong> to wipe out enemy forces while keeping you and your squad 100% safe. Press <strong>[F]</strong> to deploy decoy flares against enemy missiles!</p>
+                    <h3 class="font-tactical text-amber-400 font-bold mb-1">🌪 50 NATURAL DISASTERS &amp; 8-PLAYER PARTY</h3>
+                    <p>Customize your callsign, share your unique Room Code with up to 7 wingmen, and unleash realistic Tsunamis, EF-5 Tornadoes, Meteor Showers, Volcanoes, and Thunderstorms with <strong>[G]</strong>.</p>
                 </div>
             </div>
         </div>
@@ -391,20 +402,16 @@
 
     <script>
         // =====================================================================
-        // 1. PROCEDURAL WEB AUDIO ENGINE (NO EXTERNAL AUDIO URLS)
+        // 1. PROCEDURAL WEB AUDIO ENGINE
         // =====================================================================
         class TacticalAudio {
-            constructor() {
-                this.ctx = null;
-            }
+            constructor() { this.ctx = null; }
             init() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
                     if (AudioCtx) this.ctx = new AudioCtx();
                 }
-                if (this.ctx && this.ctx.state === 'suspended') {
-                    this.ctx.resume();
-                }
+                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
             }
             playTone(freq = 440, dur = 0.14, type = 'sawtooth', vol = 0.12, endFreq = null) {
                 if (!this.ctx) return;
@@ -469,66 +476,129 @@
         const sfx = new TacticalAudio();
 
         // =====================================================================
-        // 2. COMBAT THEATERS, 250 VEHICLES & 50 NATURAL DISASTERS ROSTER
+        // 2. COMBAT THEATERS, 300 VEHICLES, COLOR LIVERIES & 50 DISASTERS
         // =====================================================================
         const WORLDS = [
-            { name: 'SOUTH CHINA SEA', skyTop: 0x1d4ed8, skyHorizon: 0x93c5fd, waterDeep: 0x062c43, waterShallow: 0x0284c7, islandColor: 0x15803d, beachColor: 0xfde68a },
+            { name: 'SOUTH CHINA SEA', skyTop: 0x1d4ed8, skyHorizon: 0x93c5fd, waterDeep: 0x05283d, waterShallow: 0x0284c7, islandColor: 0x15803d, beachColor: 0xfde68a },
             { name: 'NORTH ATLANTIC', skyTop: 0x1e293b, skyHorizon: 0x64748b, waterDeep: 0x082f49, waterShallow: 0x0369a1, islandColor: 0x3f6212, beachColor: 0xd6d3d1 },
             { name: 'ARCTIC STRAIT', skyTop: 0x0f172a, skyHorizon: 0xbae6fd, waterDeep: 0x0c4a6e, waterShallow: 0x38bdf8, islandColor: 0xe2e8f0, beachColor: 0xf8fafc },
             { name: 'PERSIAN GULF', skyTop: 0x0369a1, skyHorizon: 0xfef3c7, waterDeep: 0x064e3b, waterShallow: 0x0d9488, islandColor: 0xd97706, beachColor: 0xfde68a }
         ];
 
-        const JET_SQUADRONS = ['1st Fighter Wing', '27th Raptor Sq.', '94th Hat-in-Ring', '388th Strike Wing', '525th Bulldogs'];
-        const JET_ROSTER = Array.from({ length: 100 }, (_, i) => ({
-            id: `jet-${i + 1}`,
-            category: 'jet',
-            name: `F-22A RAPTOR #${String(i + 1).padStart(2, '0')}`,
-            squadron: JET_SQUADRONS[i % JET_SQUADRONS.length],
-            armor: 'Stealth Radar-Absorbent Composite',
-            maxHp: 1100 + (i % 5) * 60,
-            speed: 82 + (i % 6) * 3,
-            scale: 1.0
-        }));
+        const LIVERY_SCHEMES = [
+            { id: 'default', name: 'Class Default', swatch: '#64748b', hull: null, trim: null, accent: null },
+            { id: 'ghost', name: 'Ghost Grey', swatch: '#94a3b8', hull: 0x64748b, trim: 0x475569, accent: 0x38bdf8 },
+            { id: 'desert', name: 'Desert Camo', swatch: '#d97706', hull: 0xb45309, trim: 0x78350f, accent: 0xfde047 },
+            { id: 'arctic', name: 'Arctic Snow', swatch: '#e2e8f0', hull: 0xcbd5e1, trim: 0x64748b, accent: 0x0ea5e9 },
+            { id: 'stealth', name: 'Night Obsidian', swatch: '#1e293b', hull: 0x1e293b, trim: 0x0f172a, accent: 0x22d3ee },
+            { id: 'woodland', name: 'Woodland Olive', swatch: '#3f6212', hull: 0x3f6212, trim: 0x1a2e05, accent: 0xa3e635 },
+            { id: 'crimson', name: 'Ace Crimson', swatch: '#dc2626', hull: 0x991b1b, trim: 0x450a0a, accent: 0xfbbf24 }
+        ];
 
-        const TANK_BRIGADES = ['1st Armored Div.', '3rd Spearhead', '11th Blackhorse', '7th Panzer Lehr', '2nd Iron Brigade'];
-        const TANK_ROSTER = Array.from({ length: 100 }, (_, i) => ({
-            id: `tank-${i + 1}`,
-            category: 'tank',
-            name: `LEOPARD 2A6 #${String(i + 1).padStart(2, '0')}`,
-            squadron: TANK_BRIGADES[i % TANK_BRIGADES.length],
-            armor: 'Chobham + Reactive Wedge',
-            maxHp: 1850 + (i % 5) * 120,
-            speed: 26 + (i % 4) * 2,
-            scale: 1.0
-        }));
+        const JET_CLASSES = [
+            { prefix: 'F-22A RAPTOR', variant: 'raptor', sq: '1st Fighter Wing', armor: 'Stealth RAM Composite', hp: 1150, speed: 86, hull: 0x475569, trim: 0x334155, accent: 0x38bdf8 },
+            { prefix: 'F-35C LIGHTNING II', variant: 'f35', sq: 'VFA-147 Argonauts', armor: 'Carrier Stealth Skin', hp: 1200, speed: 82, hull: 0x64748b, trim: 0x1e293b, accent: 0x22d3ee },
+            { prefix: 'B-2 SPIRIT STEALTH', variant: 'b2', sq: '509th Bomb Wing', armor: 'Obsidian Flying-Wing', hp: 1650, speed: 74, hull: 0x1e293b, trim: 0x090d16, accent: 0xf59e0b },
+            { prefix: 'SU-57 FELON', variant: 'su57', sq: '23rd Guards Regiment', armor: 'Arctic Splinter Titanium', hp: 1250, speed: 88, hull: 0x3b82f6, trim: 0x1e3a8a, accent: 0xf8fafc },
+            { prefix: 'A-10C THUNDERBOLT', variant: 'a10', sq: '354th Fighter Sq.', armor: 'Titanium Bathtub Armor', hp: 1550, speed: 72, hull: 0x92400e, trim: 0x451a03, accent: 0xfacc15 }
+        ];
+        const JET_ROSTER = Array.from({ length: 100 }, (_, i) => {
+            const cls = JET_CLASSES[i % JET_CLASSES.length];
+            return {
+                id: `jet-${i + 1}`,
+                category: 'jet',
+                variant: cls.variant,
+                name: `${cls.prefix} #${String(i + 1).padStart(2, '0')}`,
+                squadron: cls.sq,
+                armor: cls.armor,
+                maxHp: cls.hp + (i % 4) * 50,
+                speed: cls.speed + (i % 4) * 2,
+                scale: 1.0,
+                hullColor: cls.hull,
+                trimColor: cls.trim,
+                accentColor: cls.accent
+            };
+        });
+
+        const TANK_CLASSES = [
+            { prefix: 'LEOPARD 2A6', sq: '7th Panzer Lehr', armor: 'Chobham + Reactive Wedge', hp: 1950, speed: 27, hull: 0x3f6212, trim: 0x1a2e05, accent: 0xa3e635 },
+            { prefix: 'M1A2 ABRAMS SEP', sq: '1st Cavalry Div.', armor: 'Depleted Uranium Mesh', hp: 2150, speed: 26, hull: 0xb45309, trim: 0x78350f, accent: 0xfde047 },
+            { prefix: 'T-90M PRORYV', sq: '4th Guards Tank Div.', armor: 'Relikt ERA Winter Plate', hp: 1900, speed: 28, hull: 0x94a3b8, trim: 0x475569, accent: 0x38bdf8 },
+            { prefix: 'CHALLENGER 2 TES', sq: 'Royal Tank Regiment', armor: 'Dorchester Urban Armor', hp: 2300, speed: 24, hull: 0x334155, trim: 0x0f172a, accent: 0x22d3ee },
+            { prefix: 'K2 BLACK PANTHER', sq: '20th Mechanized Div.', armor: 'Digital Composite ERA', hp: 2050, speed: 29, hull: 0x365314, trim: 0x1e293b, accent: 0x34d399 }
+        ];
+        const TANK_ROSTER = Array.from({ length: 100 }, (_, i) => {
+            const cls = TANK_CLASSES[i % TANK_CLASSES.length];
+            return {
+                id: `tank-${i + 1}`,
+                category: 'tank',
+                name: `${cls.prefix} #${String(i + 1).padStart(2, '0')}`,
+                squadron: cls.sq,
+                armor: cls.armor,
+                maxHp: cls.hp + (i % 4) * 90,
+                speed: cls.speed + (i % 3),
+                scale: 1.0,
+                hullColor: cls.hull,
+                trimColor: cls.trim,
+                accentColor: cls.accent
+            };
+        });
 
         const SHIP_CLASSES = [
-            { prefix: 'USS ARLEIGH BURKE', fleet: 'Destroyer Squadron 23', armor: 'Kevlar + Aegis Hull', hp: 3400, speed: 24, scale: 1.0 },
-            { prefix: 'USS IOWA BB-61', fleet: 'Battleship Strike Group', armor: '12-Inch Krupp Belt', hp: 5200, speed: 20, scale: 1.32 },
-            { prefix: 'USS TICONDEROGA', fleet: 'Cruiser Squadron 5', armor: 'HY-80 Steel Hull', hp: 3800, speed: 23, scale: 1.1 },
-            { prefix: 'USS ZUMWALT DDG', fleet: 'Stealth Surface Group', armor: 'Composite Tumblehome', hp: 3600, speed: 26, scale: 1.08 },
-            { prefix: 'USS GERALD R. FORD', fleet: 'Carrier Strike Group 12', armor: 'Torpedo-Belt Citadel', hp: 6400, speed: 21, scale: 1.48 }
+            { prefix: 'USS ARLEIGH BURKE', variant: 'destroyer', fleet: 'Destroyer Squadron 23', armor: 'Kevlar + Aegis Hull', hp: 3500, speed: 25, scale: 1.0, hull: 0x475569, trim: 0x334155, accent: 0x38bdf8 },
+            { prefix: 'USS GERALD R. FORD', variant: 'carrier', fleet: 'Carrier Strike Group 12', armor: 'Torpedo-Belt Flight Deck', hp: 6500, speed: 22, scale: 1.45, hull: 0x334155, trim: 0x1e293b, accent: 0xfacc15 },
+            { prefix: 'USS ZUMWALT DDG', variant: 'zumwalt', fleet: 'Stealth Surface Group', armor: 'Composite Tumblehome', hp: 3800, speed: 27, scale: 1.1, hull: 0x1e293b, trim: 0x0f172a, accent: 0x22d3ee },
+            { prefix: 'USS IOWA BB-61', variant: 'battleship', fleet: 'Battleship Strike Group', armor: '12-Inch Dazzle Belt', hp: 5400, speed: 21, scale: 1.32, hull: 0x1d4ed8, trim: 0x1e3a8a, accent: 0x93c5fd },
+            { prefix: 'USS TICONDEROGA', variant: 'cruiser', fleet: 'Cruiser Squadron 5', armor: 'HY-80 Arctic Steel', hp: 4000, speed: 24, scale: 1.12, hull: 0x64748b, trim: 0x475569, accent: 0xf8fafc }
         ];
         const SHIP_ROSTER = Array.from({ length: 50 }, (_, i) => {
             const cls = SHIP_CLASSES[i % SHIP_CLASSES.length];
             return {
                 id: `ship-${i + 1}`,
                 category: 'ship',
+                variant: cls.variant,
                 name: `${cls.prefix} #${String(i + 1).padStart(2, '0')}`,
                 squadron: cls.fleet,
                 armor: cls.armor,
                 maxHp: cls.hp,
                 speed: cls.speed,
-                scale: cls.scale
+                scale: cls.scale,
+                hullColor: cls.hull,
+                trimColor: cls.trim,
+                accentColor: cls.accent
+            };
+        });
+
+        const SUB_CLASSES = [
+            { prefix: 'USS VIRGINIA SSN', fleet: 'Submarine Squadron 4', armor: 'HY-100 Abyssal Stealth', hp: 2600, speed: 28, scale: 1.0, hull: 0x0f172a, trim: 0x1e293b, accent: 0x38bdf8 },
+            { prefix: 'USS SEAWOLF SSN', fleet: 'Submarine DevRon 12', armor: 'HY-130 Arctic Hull', hp: 3000, speed: 30, scale: 1.08, hull: 0x334155, trim: 0x475569, accent: 0x67e8f9 },
+            { prefix: 'USS OHIO SSBN', fleet: 'Strategic Sub Group 9', armor: 'Trident D5 Midnight Hull', hp: 3800, speed: 25, scale: 1.24, hull: 0x1e3a8a, trim: 0x172554, accent: 0xfacc15 },
+            { prefix: 'HMS ASTUTE SSN', fleet: 'Royal Navy Sub Flotilla', armor: 'Anechoic Slate Tile Hull', hp: 2700, speed: 28, scale: 1.02, hull: 0x3f3f46, trim: 0x27272a, accent: 0x34d399 },
+            { prefix: 'K-561 KAZAN YASEN-M', fleet: 'Northern Fleet Sub Div.', armor: 'Titanium Pressure Hull', hp: 2900, speed: 29, scale: 1.06, hull: 0x450a0a, trim: 0x1e293b, accent: 0xf87171 }
+        ];
+        const SUB_ROSTER = Array.from({ length: 50 }, (_, i) => {
+            const cls = SUB_CLASSES[i % SUB_CLASSES.length];
+            return {
+                id: `sub-${i + 1}`,
+                category: 'sub',
+                name: `${cls.prefix} #${String(i + 1).padStart(2, '0')}`,
+                squadron: cls.fleet,
+                armor: cls.armor,
+                maxHp: cls.hp,
+                speed: cls.speed,
+                scale: cls.scale,
+                hullColor: cls.hull,
+                trimColor: cls.trim,
+                accentColor: cls.accent
             };
         });
 
         const DISASTER_TEMPLATES = [
-            { type: 'tsunami', icon: '🌊', baseName: 'MEGA-TSUNAMI WALL', color: 0x0284c7, desc: '300m-tall ocean wall that crushes enemy fleets & coastal tanks.' },
-            { type: 'tornado', icon: '🌪', baseName: 'EF-5 SUPERCELL VORTEX', color: 0x94a3b8, desc: 'Colossal funnel cloud tearing apart enemy jets and armor.' },
-            { type: 'meteor', icon: '☄️', baseName: 'ORBITAL ASTEROID STRIKE', color: 0xf97316, desc: 'Incandescent space rock barrage obliterating enemy formations.' },
-            { type: 'volcano', icon: '🌋', baseName: 'MAGMA CALDERA ERUPTION', color: 0xef4444, desc: 'Pyroclastic magma surge incinerating hostile units in range.' },
-            { type: 'storm', icon: '⚡', baseName: 'HYPER-ION THUNDERSTORM', color: 0x38bdf8, desc: 'Plasma lightning tempest frying enemy electronics and hulls.' }
+            { type: 'tsunami', icon: '🌊', baseName: 'MEGA-TSUNAMI WALL', color: 0x0284c7, desc: 'Realistic rolling ocean surge dealing ~25% structural damage to enemy ships & coastal armor.' },
+            { type: 'tornado', icon: '🌪', baseName: 'EF-5 SUPERCELL VORTEX', color: 0x94a3b8, desc: 'Swirling multi-vortex funnel inflicting ~25% aerodynamic & hull damage to nearby enemies.' },
+            { type: 'meteor', icon: '☄️', baseName: 'ORBITAL ASTEROID STRIKE', color: 0xf97316, desc: 'High-velocity meteor impact cratering enemy formations for ~25% HP damage.' },
+            { type: 'volcano', icon: '🌋', baseName: 'MAGMA CALDERA ERUPTION', color: 0xef4444, desc: 'Volcanic ash & ballistic lava plume dealing ~25% thermal damage to hostile units.' },
+            { type: 'storm', icon: '⚡', baseName: 'HYPER-ION THUNDERSTORM', color: 0x38bdf8, desc: 'Jagged cloud-to-sea lightning bolts inflicting ~25% EMP & hull damage.' }
         ];
         const NATURAL_DISASTERS = Array.from({ length: 50 }, (_, i) => {
             const tpl = DISASTER_TEMPLATES[i % DISASTER_TEMPLATES.length];
@@ -538,22 +608,39 @@
                 type: tpl.type,
                 icon: tpl.icon,
                 name: `${tpl.baseName} MK-${tier}`,
-                cost: 600 + tier * 250,
-                radius: 260 + tier * 35,
-                dmgPerSec: 950 + tier * 220,
+                cost: 600 + tier * 200,
+                radius: 280 + tier * 35,
+                damageFraction: 0.25,
                 color: tpl.color,
                 desc: tpl.desc
             };
         });
 
         // =====================================================================
-        // 3. GLOBAL GAME & SQUAD STATE
+        // 3. GLOBAL GAME & 8-PLAYER SQUAD STATE
         // =====================================================================
+        function generateUniqueRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const pick = (n) => {
+                let s = '';
+                const arr = new Uint32Array(n);
+                if (window.crypto && window.crypto.getRandomValues) {
+                    window.crypto.getRandomValues(arr);
+                    for (let i = 0; i < n; i++) s += chars[arr[i] % chars.length];
+                } else {
+                    for (let i = 0; i < n; i++) s += chars[Math.floor(Math.random() * chars.length)];
+                }
+                return s;
+            };
+            return `WW3-${pick(4)}-${pick(2)}`;
+        }
+
         const state = {
             inBattle: false,
             worldIndex: 0,
             activeCategory: 'jet',
             selectedVehicle: JET_ROSTER[0],
+            selectedLiveryId: 'default',
             credits: 2500,
             nukesOwned: 0,
             nukePrice: 2500,
@@ -568,11 +655,13 @@
             mouseAimActive: false,
             lockedEntity: null,
             aimWorldPoint: null,
-            playerId: 'VIPER-' + Math.floor(100 + Math.random() * 900),
-            roomCode: 'WW3-' + Math.floor(1000 + Math.random() * 9000),
+            playerId: 'CMD-' + Math.floor(100 + Math.random() * 900),
+            playerName: 'VIPER-' + Math.floor(10 + Math.random() * 89),
+            roomCode: generateUniqueRoomCode(),
             isHost: true,
             remotePeers: {},
             channel: null,
+            tsunamiWave: { active: false, x: 0, z: 0, dirX: 0, dirZ: 1, height: 0 },
             captureZones: [
                 { id: 'A', x: -340, z: -260, radius: 130, owner: 'neutral', progress: 0 },
                 { id: 'B', x: 0, z: 0, radius: 145, owner: 'neutral', progress: 0 },
@@ -606,14 +695,14 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.12;
+        renderer.toneMappingExposure = 1.14;
 
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x93c5fd);
-        scene.fog = new THREE.FogExp2(0x93c5fd, 0.00018);
+        scene.fog = new THREE.FogExp2(0x93c5fd, 0.00016);
         const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.5, 9500);
 
-        const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 0.72);
+        const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x1e293b, 0.78);
         scene.add(hemiLight);
         const sunLight = new THREE.DirectionalLight(0xfffbeb, 1.55);
         sunLight.position.set(520, 680, 440);
@@ -622,22 +711,31 @@
         rimLight.position.set(-400, 240, -380);
         scene.add(rimLight);
 
-        // Photorealistic Ocean Shader with GGX Sun Glint, Wave Normal Perturbation & Subsurface Scatter
+        // Photorealistic Translucent Ocean Shader with Caustics, Tsunami Surge & GGX Sun Glint
         const oceanUniforms = {
             uTime: { value: 0 },
-            uDeepColor: { value: new THREE.Color(0x062c43) },
+            uDeepColor: { value: new THREE.Color(0x05283d) },
             uShallowColor: { value: new THREE.Color(0x0284c7) },
             uSunColor: { value: new THREE.Color(0xfffbeb) },
-            uSunDir: { value: new THREE.Vector3(0.55, 0.72, 0.42).normalize() }
+            uSunDir: { value: new THREE.Vector3(0.55, 0.72, 0.42).normalize() },
+            uTsunamiPos: { value: new THREE.Vector2(99999, 99999) },
+            uTsunamiDir: { value: new THREE.Vector2(0, 1) },
+            uTsunamiHeight: { value: 0.0 }
         };
         const oceanGeo = new THREE.CircleGeometry(8500, 180);
         oceanGeo.rotateX(-Math.PI / 2);
         const oceanMat = new THREE.ShaderMaterial({
             uniforms: oceanUniforms,
+            transparent: true,
+            depthWrite: true,
             vertexShader: `
                 uniform float uTime;
+                uniform vec2 uTsunamiPos;
+                uniform vec2 uTsunamiDir;
+                uniform float uTsunamiHeight;
                 varying vec3 vWorldPos;
                 varying float vWave;
+                varying float vTsunamiCrest;
                 varying vec3 vNormalEst;
                 void main() {
                     vec4 wpBase = modelMatrix * vec4(position, 1.0);
@@ -645,7 +743,15 @@
                     float w2 = cos(wpBase.z * 0.028 + uTime * 1.55) * 1.65;
                     float w3 = sin((wpBase.x * 0.7 + wpBase.z * 0.7) * 0.055 + uTime * 2.6) * 0.85;
                     float w4 = cos((wpBase.x - wpBase.z) * 0.09 - uTime * 3.1) * 0.42;
-                    float totalWave = w1 + w2 + w3 + w4;
+
+                    // Physical Tsunami Wave Displacement
+                    vec2 rel = wpBase.xz - uTsunamiPos;
+                    float along = dot(rel, uTsunamiDir);
+                    float across = length(rel - uTsunamiDir * along);
+                    float surge = uTsunamiHeight * exp(-(along * along) / 3600.0) * smoothstep(380.0, 140.0, across);
+                    vTsunamiCrest = surge;
+
+                    float totalWave = w1 + w2 + w3 + w4 + surge;
                     wpBase.y += totalWave;
 
                     float dWx = cos(wpBase.x * 0.022 + uTime * 1.9) * 0.043 + cos((wpBase.x * 0.7 + wpBase.z * 0.7) * 0.055 + uTime * 2.6) * 0.032;
@@ -665,49 +771,74 @@
                 uniform vec3 uSunDir;
                 varying vec3 vWorldPos;
                 varying float vWave;
+                varying float vTsunamiCrest;
                 varying vec3 vNormalEst;
                 void main() {
-                    // Micro-ripple normal detail
-                    float r1 = sin(vWorldPos.x * 0.35 + uTime * 3.8) * cos(vWorldPos.z * 0.32 - uTime * 3.1) * 0.08;
-                    float r2 = cos(vWorldPos.x * 0.75 - uTime * 4.5) * sin(vWorldPos.z * 0.72 + uTime * 4.2) * 0.05;
+                    float r1 = sin(vWorldPos.x * 0.36 + uTime * 3.8) * cos(vWorldPos.z * 0.34 - uTime * 3.1) * 0.08;
+                    float r2 = cos(vWorldPos.x * 0.78 - uTime * 4.5) * sin(vWorldPos.z * 0.74 + uTime * 4.2) * 0.05;
                     vec3 N = normalize(vNormalEst + vec3(r1, 0.0, r2));
 
                     vec3 V = normalize(cameraPosition - vWorldPos);
                     vec3 H = normalize(uSunDir + V);
                     float NdotV = max(dot(N, V), 0.0);
                     float NdotL = max(dot(N, uSunDir), 0.0);
-                    float fresnel = pow(1.0 - NdotV, 3.6);
+                    float fresnel = pow(1.0 - NdotV, 3.5);
 
-                    // Subsurface turquoise glow on wave crests
+                    // Underwater Solar Caustics
+                    float c1 = sin(vWorldPos.x * 0.14 + uTime * 2.1 + sin(vWorldPos.z * 0.11));
+                    float c2 = cos(vWorldPos.z * 0.15 - uTime * 1.8 + cos(vWorldPos.x * 0.12));
+                    float caustic = pow(clamp(c1 * c2, 0.0, 1.0), 3.0) * 0.34;
+
                     float sss = pow(clamp(dot(V, -uSunDir + N * 0.6), 0.0, 1.0), 3.0) * clamp(vWave * 0.25 + 0.4, 0.0, 1.0);
                     vec3 base = mix(uDeepColor, uShallowColor, clamp(vWave * 0.16 + 0.52, 0.0, 1.0));
-                    base += uShallowColor * sss * 0.55;
+                    base += uShallowColor * (sss * 0.55 + caustic);
 
-                    // Specular solar glint path across waves
-                    float spec = pow(max(dot(N, H), 0.0), 160.0) * 1.85;
-                    float broadSpec = pow(max(dot(N, H), 0.0), 24.0) * 0.24;
+                    float spec = pow(max(dot(N, H), 0.0), 170.0) * 1.9;
+                    float broadSpec = pow(max(dot(N, H), 0.0), 24.0) * 0.25;
 
-                    float crestFoam = smoothstep(2.15, 3.75, vWave + r1 * 2.5);
-                    vec3 col = base * (0.55 + 0.55 * NdotL);
+                    float crestFoam = smoothstep(2.15, 3.75, vWave + r1 * 2.5) + smoothstep(6.0, 22.0, vTsunamiCrest);
+                    vec3 col = base * (0.56 + 0.55 * NdotL);
                     col = mix(col, uSunColor * 0.88, fresnel * 0.56);
                     col += uSunColor * (spec + broadSpec);
-                    col = mix(col, vec3(0.95, 0.98, 1.0), crestFoam * 0.68);
-                    gl_FragColor = vec4(col, 1.0);
+                    col = mix(col, vec3(0.95, 0.99, 1.0), clamp(crestFoam * 0.72, 0.0, 1.0));
+                    float alpha = clamp(0.76 + fresnel * 0.22 + crestFoam * 0.2, 0.76, 0.98);
+                    gl_FragColor = vec4(col, alpha);
                 }
             `
         });
         const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
+        oceanMesh.renderOrder = 2;
         scene.add(oceanMesh);
+
+        // Deep Seabed Floor beneath Translucent Ocean
+        const seabedGeo = new THREE.CircleGeometry(8500, 64);
+        seabedGeo.rotateX(-Math.PI / 2);
+        const seabedMesh = new THREE.Mesh(
+            seabedGeo,
+            new THREE.MeshStandardMaterial({ color: 0x031525, roughness: 0.95 })
+        );
+        seabedMesh.position.y = -28;
+        scene.add(seabedMesh);
 
         function getOceanWaveHeightAt(x, z, t = oceanUniforms.uTime.value) {
             const w1 = Math.sin(x * 0.022 + t * 1.9) * 1.95;
             const w2 = Math.cos(z * 0.028 + t * 1.55) * 1.65;
             const w3 = Math.sin((x * 0.7 + z * 0.7) * 0.055 + t * 2.6) * 0.85;
             const w4 = Math.cos((x - z) * 0.09 - t * 3.1) * 0.42;
-            return w1 + w2 + w3 + w4;
+            let surge = 0;
+            if (state.tsunamiWave.active) {
+                const rx = x - state.tsunamiWave.x;
+                const rz = z - state.tsunamiWave.z;
+                const along = rx * state.tsunamiWave.dirX + rz * state.tsunamiWave.dirZ;
+                const across = Math.hypot(rx - state.tsunamiWave.dirX * along, rz - state.tsunamiWave.dirZ * along);
+                if (across < 380) {
+                    surge = state.tsunamiWave.height * Math.exp(-(along * along) / 3600) * Math.max(0, 1 - across / 380);
+                }
+            }
+            return w1 + w2 + w3 + w4 + surge;
         }
 
-        // Atmospheric Scattering Sky Dome with Solar Disc & Horizon Haze
+        // Atmospheric Scattering Sky Dome
         const skyGeo = new THREE.SphereGeometry(7800, 40, 24);
         const skyUniforms = {
             uTopColor: { value: new THREE.Color(0x1d4ed8) },
@@ -735,7 +866,6 @@
                     float h = clamp(dir.y, 0.0, 1.0);
                     vec3 col = mix(uHorizonColor, uTopColor, pow(h, 0.55));
                     float sunAmt = max(dot(dir, uSunDir), 0.0);
-                    // Mie forward scattering halo + crisp solar disc
                     col += vec3(1.0, 0.92, 0.75) * pow(sunAmt, 12.0) * 0.35;
                     col += vec3(1.0, 0.98, 0.9) * smoothstep(0.9982, 0.9996, sunAmt) * 1.6;
                     gl_FragColor = vec4(col, 1.0);
@@ -769,16 +899,12 @@
                 puff.position.set((p - puffs * 0.5) * 26, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 24);
                 cluster.add(puff);
             }
-            cluster.position.set(
-                (Math.random() - 0.5) * 4200,
-                320 + Math.random() * 240,
-                (Math.random() - 0.5) * 4200
-            );
+            cluster.position.set((Math.random() - 0.5) * 4200, 320 + Math.random() * 240, (Math.random() - 0.5) * 4200);
             cloudGroup.add(cluster);
         }
         scene.add(cloudGroup);
 
-        // Smooth Sloped Combat Islands with Multi-Biome Elevation & Coastal Details
+        // Sloped Combat Islands
         const ISLAND_DEFS = [
             { x: -340, z: -260, radius: 195, height: 22 },
             { x: 360, z: 280, radius: 215, height: 26 },
@@ -836,7 +962,6 @@
             });
         }
 
-        // Capture Zone Rings
         const zoneRingMeshes = [];
         state.captureZones.forEach(z => {
             const ring = new THREE.Mesh(
@@ -863,20 +988,21 @@
         }
 
         // =====================================================================
-        // 5. HYPER-DETAILED 3D MILITARY VEHICLE BUILDERS (JETS, TANKS, WARSHIPS)
+        // 5. DIVERSE 3D MILITARY VEHICLE BUILDERS WITH COLOR LIVERIES
         // =====================================================================
-        function createVehicleMesh(spec, isEnemy = false) {
+        function createVehicleMesh(spec, isEnemy = false, liveryOverride = null) {
             const group = new THREE.Group();
-            const hullColor = isEnemy ? 0x7f1d1d : 0x475569;
-            const trimColor = isEnemy ? 0x450a0a : 0x334155;
-            const accentColor = isEnemy ? 0xf87171 : 0x38bdf8;
+            const liv = LIVERY_SCHEMES.find(l => l.id === liveryOverride) || LIVERY_SCHEMES[0];
+            const hullColor = isEnemy ? 0x7f1d1d : (liv.hull || spec.hullColor || 0x475569);
+            const trimColor = isEnemy ? 0x450a0a : (liv.trim || spec.trimColor || 0x334155);
+            const accentColor = isEnemy ? 0xf87171 : (liv.accent || spec.accentColor || 0x38bdf8);
+
             const matHull = new THREE.MeshStandardMaterial({ color: hullColor, metalness: 0.68, roughness: 0.28 });
             const matTrim = new THREE.MeshStandardMaterial({ color: trimColor, metalness: 0.72, roughness: 0.34 });
             const matDark = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.78, roughness: 0.32 });
             const matAccent = new THREE.MeshBasicMaterial({ color: accentColor });
 
             if (spec.category === 'jet') {
-                // Chined F-22A Raptor Fuselage + Radome Nose
                 const radome = new THREE.Mesh(new THREE.ConeGeometry(0.95, 4.4, 8), matTrim);
                 radome.rotation.x = Math.PI / 2;
                 radome.position.z = 5.2;
@@ -886,14 +1012,11 @@
                 fuselage.position.z = -0.3;
                 group.add(fuselage);
 
-                // Twin Side Air Intakes
-                const intakeL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.85, 4.6), matTrim);
-                intakeL.position.set(-1.35, -0.1, 0.8);
-                const intakeR = intakeL.clone();
-                intakeR.position.x = 1.35;
-                group.add(intakeL, intakeR);
+                // Stripe Accent on Fuselage
+                const stripe = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.18, 6.4), matAccent);
+                stripe.position.set(0, 0.28, -0.4);
+                group.add(stripe);
 
-                // Gold-Tinted Stealth Bubble Canopy
                 const canopy = new THREE.Mesh(
                     new THREE.SphereGeometry(0.84, 16, 12),
                     new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.92, roughness: 0.1 })
@@ -902,21 +1025,13 @@
                 canopy.position.set(0, 0.76, 1.85);
                 group.add(canopy);
 
-                // Swept Cropped-Delta Wings + Underwing AIM-120 Missiles
-                const wingGeo = new THREE.BoxGeometry(11.4, 0.14, 3.4);
-                const wings = new THREE.Mesh(wingGeo, matHull);
+                // Distinct Airframe Wings (B-2 Flying Wing vs Swept Fighter)
+                const wingSpan = spec.variant === 'b2' ? 16.5 : (spec.variant === 'a10' ? 13.4 : 11.4);
+                const wingChord = spec.variant === 'b2' ? 5.6 : 3.4;
+                const wings = new THREE.Mesh(new THREE.BoxGeometry(wingSpan, 0.15, wingChord), matHull);
                 wings.position.set(0, 0.04, -0.5);
                 group.add(wings);
 
-                const missileGeo = new THREE.CylinderGeometry(0.11, 0.11, 2.6, 8);
-                missileGeo.rotateX(Math.PI / 2);
-                [-3.8, 3.8].forEach(wx => {
-                    const m = new THREE.Mesh(missileGeo, new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6 }));
-                    m.position.set(wx, -0.18, -0.2);
-                    group.add(m);
-                });
-
-                // Animated Aileron Flaps
                 const flapL = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.12, 0.65), matDark);
                 flapL.position.set(-3.3, 0.04, -2.4);
                 const flapR = flapL.clone();
@@ -924,18 +1039,18 @@
                 group.add(flapL, flapR);
                 group.userData.flaps = [flapL, flapR];
 
-                // Canted Twin Vertical Tails + Horizontal Stabilators
-                const tailL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.35, 1.9), matHull);
-                tailL.position.set(-1.35, 1.15, -3.7);
-                tailL.rotation.z = 0.3;
-                const tailR = tailL.clone();
-                tailR.position.x = 1.35;
-                tailR.rotation.z = -0.3;
-                const hStab = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 1.4), matTrim);
-                hStab.position.set(0, 0.05, -4.2);
-                group.add(tailL, tailR, hStab);
+                if (spec.variant !== 'b2') {
+                    const tailL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.35, 1.9), matHull);
+                    tailL.position.set(-1.35, 1.15, -3.7);
+                    tailL.rotation.z = spec.variant === 'a10' ? 0 : 0.3;
+                    const tailR = tailL.clone();
+                    tailR.position.x = 1.35;
+                    tailR.rotation.z = spec.variant === 'a10' ? 0 : -0.3;
+                    const hStab = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.12, 1.4), matTrim);
+                    hStab.position.set(0, 0.05, -4.2);
+                    group.add(tailL, tailR, hStab);
+                }
 
-                // Twin Rectangular Thrust-Vectoring Nozzles + Dynamic Afterburner Plumes
                 const flameMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.88 });
                 const burnerL = new THREE.Mesh(new THREE.ConeGeometry(0.46, 3.4, 12), flameMat);
                 burnerL.rotation.x = -Math.PI / 2;
@@ -945,7 +1060,6 @@
                 group.add(burnerL, burnerR);
                 group.userData.burners = [burnerL, burnerR];
             } else if (spec.category === 'tank') {
-                // Leopard 2A6 Sloped Composite Glacis & Hull
                 const chassis = new THREE.Mesh(new THREE.BoxGeometry(4.5, 1.42, 8.0), matHull);
                 chassis.position.y = 1.12;
                 group.add(chassis);
@@ -955,80 +1069,64 @@
                 glacis.position.set(0, 1.42, 3.3);
                 group.add(glacis);
 
-                // Armored Tracks + Road Wheels + Reactive Side Skirts
                 [-2.38, 2.38].forEach(tx => {
                     const track = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.15, 8.2), matDark);
                     track.position.set(tx, 0.72, 0);
                     const skirt = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.75, 7.8), matTrim);
                     skirt.position.set(tx + (tx > 0 ? 0.45 : -0.45), 1.05, 0);
                     group.add(track, skirt);
-
-                    for (let w = -3; w <= 3; w++) {
-                        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.88, 12), matTrim);
-                        wheel.rotation.z = Math.PI / 2;
-                        wheel.position.set(tx, 0.58, w * 1.1);
-                        group.add(wheel);
-                    }
                 });
 
-                // 360-Degree Rotating Wedge Turret + Commander Optic + Smoke Launchers
                 const turret = new THREE.Group();
                 turret.position.set(0, 2.18, -0.35);
                 const turretHead = new THREE.Mesh(new THREE.BoxGeometry(3.45, 1.18, 4.5), matHull);
-                const wedgeCheek = new THREE.Mesh(new THREE.ConeGeometry(2.35, 1.8, 4), matTrim);
-                wedgeCheek.rotation.x = Math.PI / 2;
-                wedgeCheek.rotation.y = Math.PI / 4;
-                wedgeCheek.scale.set(1.0, 0.65, 1.0);
-                wedgeCheek.position.set(0, 0.05, 2.6);
-                const cupola = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.45, 12), matDark);
-                cupola.position.set(-0.75, 0.75, -0.4);
-                turret.add(turretHead, wedgeCheek, cupola);
+                const turretAccent = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.22, 4.2), matAccent);
+                turretAccent.position.y = 0.35;
+                turret.add(turretHead, turretAccent);
 
-                // Elevating 120mm L/55 Smoothbore Cannon with Bore Evacuator
                 const barrelPivot = new THREE.Group();
                 barrelPivot.position.set(0, 0.1, 2.3);
                 const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.22, 6.5, 14), matDark);
                 barrel.rotation.x = Math.PI / 2;
                 barrel.position.z = 3.1;
-                const fumeExtractor = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 1.1, 14), matTrim);
-                fumeExtractor.rotation.x = Math.PI / 2;
-                fumeExtractor.position.z = 2.6;
-                barrelPivot.add(barrel, fumeExtractor);
+                barrelPivot.add(barrel);
                 turret.add(barrelPivot);
 
                 group.add(turret);
                 group.userData.turret = turret;
                 group.userData.barrelPivot = barrelPivot;
-            } else {
-                // Detailed Naval Warship Hull, Freeboard Deck, Superstructure & VLS Cells
+            } else if (spec.category === 'ship') {
                 const s = spec.scale || 1.0;
-                const hull = new THREE.Mesh(new THREE.BoxGeometry(5.8 * s, 2.9 * s, 27 * s), matHull);
+                const isCarrier = spec.variant === 'carrier';
+                const hullWidth = isCarrier ? 9.6 * s : 5.8 * s;
+                const hull = new THREE.Mesh(new THREE.BoxGeometry(hullWidth, 2.9 * s, 27 * s), matHull);
                 hull.position.y = 1.1 * s;
                 group.add(hull);
 
-                const deck = new THREE.Mesh(new THREE.BoxGeometry(5.4 * s, 0.2 * s, 26.2 * s), matDark);
-                deck.position.y = 2.6 * s;
+                const deck = new THREE.Mesh(new THREE.BoxGeometry(hullWidth * 0.96, 0.22 * s, 26.5 * s), matDark);
+                deck.position.y = 2.62 * s;
                 group.add(deck);
 
-                const bow = new THREE.Mesh(new THREE.ConeGeometry(4.1 * s, 8.2 * s, 4), matHull);
+                if (isCarrier) {
+                    const runwayStripe = new THREE.Mesh(new THREE.BoxGeometry(0.45 * s, 0.25 * s, 24 * s), matAccent);
+                    runwayStripe.position.set(-1.2 * s, 2.65 * s, 0);
+                    group.add(runwayStripe);
+                }
+
+                const bow = new THREE.Mesh(new THREE.ConeGeometry(hullWidth * 0.7, 8.2 * s, 4), matHull);
                 bow.rotation.x = Math.PI / 2;
                 bow.rotation.y = Math.PI / 4;
                 bow.position.set(0, 1.1 * s, 17.2 * s);
                 group.add(bow);
 
-                // Multi-Tiered Bridge & Radar Mast
-                const bridge = new THREE.Mesh(new THREE.BoxGeometry(4.0 * s, 3.8 * s, 7.2 * s), matTrim);
-                bridge.position.set(0, 4.3 * s, 2.4 * s);
-                const upperBridge = new THREE.Mesh(new THREE.BoxGeometry(3.2 * s, 2.1 * s, 4.2 * s), matHull);
-                upperBridge.position.set(0, 6.8 * s, 2.8 * s);
-                const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.25 * s, 0.55 * s, 4.6 * s, 8), matDark);
-                mast.position.set(0, 9.6 * s, 2.2 * s);
+                const bridgeX = isCarrier ? 3.2 * s : 0;
+                const bridge = new THREE.Mesh(new THREE.BoxGeometry(isCarrier ? 2.4 * s : 4.0 * s, 3.8 * s, 7.2 * s), matTrim);
+                bridge.position.set(bridgeX, 4.3 * s, 2.4 * s);
                 const radarBar = new THREE.Mesh(new THREE.BoxGeometry(3.8 * s, 0.38 * s, 0.5 * s), matAccent);
-                radarBar.position.set(0, 11.4 * s, 2.2 * s);
-                group.add(bridge, upperBridge, mast, radarBar);
+                radarBar.position.set(bridgeX, 7.2 * s, 2.2 * s);
+                group.add(bridge, radarBar);
                 group.userData.radarBar = radarBar;
 
-                // Forward & Aft Dual 5-Inch Turrets
                 const fwdTurret = new THREE.Group();
                 fwdTurret.position.set(0, 2.8 * s, 10.2 * s);
                 fwdTurret.add(new THREE.Mesh(new THREE.BoxGeometry(2.2 * s, 1.2 * s, 2.6 * s), matDark));
@@ -1048,6 +1146,42 @@
                 group.userData.gunPivot = gunPivot;
                 group.userData.aftTurret = aftTurret;
                 group.userData.aftGunPivot = aftTurret.children[1];
+            } else {
+                // Attack Submarine
+                const s = spec.scale || 1.0;
+                const pressureHull = new THREE.Mesh(new THREE.CylinderGeometry(1.85 * s, 1.65 * s, 18 * s, 18), matHull);
+                pressureHull.rotation.x = Math.PI / 2;
+                group.add(pressureHull);
+
+                const noseCap = new THREE.Mesh(new THREE.SphereGeometry(1.85 * s, 16, 12), matHull);
+                noseCap.scale.set(1, 1, 1.65);
+                noseCap.position.z = 9.0 * s;
+                group.add(noseCap);
+
+                const tailCone = new THREE.Mesh(new THREE.ConeGeometry(1.65 * s, 5.2 * s, 16), matTrim);
+                tailCone.rotation.x = -Math.PI / 2;
+                tailCone.position.z = -11.5 * s;
+                group.add(tailCone);
+
+                const sail = new THREE.Mesh(new THREE.BoxGeometry(1.15 * s, 2.5 * s, 4.4 * s), matTrim);
+                sail.position.set(0, 2.35 * s, 2.2 * s);
+                const sailPlanes = new THREE.Mesh(new THREE.BoxGeometry(4.6 * s, 0.14 * s, 1.1 * s), matDark);
+                sailPlanes.position.set(0, 2.65 * s, 2.6 * s);
+                const periscope = new THREE.Mesh(new THREE.CylinderGeometry(0.08 * s, 0.1 * s, 2.1 * s, 8), matAccent);
+                periscope.position.set(0, 4.3 * s, 2.8 * s);
+                group.add(sail, sailPlanes, periscope);
+
+                const sternH = new THREE.Mesh(new THREE.BoxGeometry(4.4 * s, 0.14 * s, 1.3 * s), matDark);
+                sternH.position.set(0, 0, -12.6 * s);
+                const sternV = new THREE.Mesh(new THREE.BoxGeometry(0.14 * s, 4.2 * s, 1.3 * s), matDark);
+                sternV.position.set(0, 0, -12.6 * s);
+                const prop = new THREE.Mesh(
+                    new THREE.BoxGeometry(1.9 * s, 0.25 * s, 0.15 * s),
+                    new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.9, roughness: 0.2 })
+                );
+                prop.position.set(0, 0, -14.2 * s);
+                group.add(sternH, sternV, prop);
+                group.userData.propeller = prop;
             }
 
             return group;
@@ -1117,13 +1251,17 @@
 
         function updateHangarPreview(spec) {
             if (previewVehicleMesh) previewScene.remove(previewVehicleMesh);
-            previewVehicleMesh = createVehicleMesh(spec, false);
+            previewVehicleMesh = createVehicleMesh(spec, false, state.selectedLiveryId);
             previewScene.add(previewVehicleMesh);
 
             if (spec.category === 'ship') {
                 const s = spec.scale || 1;
                 previewCamera.position.set(0, 12 * s, 32 * s);
                 pedestalRing.scale.setScalar(2.4 * s);
+            } else if (spec.category === 'sub') {
+                const s = spec.scale || 1;
+                previewCamera.position.set(0, 8.5 * s, 24 * s);
+                pedestalRing.scale.setScalar(1.8 * s);
             } else if (spec.category === 'tank') {
                 previewCamera.position.set(0, 5.2, 13.5);
                 pedestalRing.scale.setScalar(1.0);
@@ -1133,14 +1271,15 @@
             }
             previewCamera.lookAt(0, 1.2, 0);
 
+            const hpMult = state.difficulty === 'easy' ? 1.65 : 1.0;
             document.getElementById('preview-veh-name').textContent = spec.name;
             document.getElementById('preview-veh-sub').textContent = `${spec.squadron} • ${spec.armor}`;
-            document.getElementById('preview-veh-hp').textContent = `HP: ${spec.maxHp.toLocaleString()}`;
+            document.getElementById('preview-veh-hp').textContent = `HP: ${Math.round(spec.maxHp * hpMult).toLocaleString()}`;
             document.getElementById('preview-veh-spd').textContent = `SPD: ${spec.speed} m/s`;
         }
 
         // =====================================================================
-        // 7. ENTITIES, COMBAT, WATER SPLASH WAKES & 50 NATURAL DISASTERS
+        // 7. ENTITIES, COMBAT, TORPEDOES & REALISTIC NATURAL DISASTERS (~25%)
         // =====================================================================
         const entities = [];
         const projectiles = [];
@@ -1161,10 +1300,12 @@
             particles.length = 0;
             activeDisasters.forEach(d => scene.remove(d.mesh));
             activeDisasters.length = 0;
+            state.tsunamiWave.active = false;
+            oceanUniforms.uTsunamiHeight.value = 0;
         }
 
-        function spawnEntity(spec, isPlayer = false, isEnemy = true, customPos = null, isRemoteAlly = false, callsign = '') {
-            const mesh = createVehicleMesh(spec, isEnemy);
+        function spawnEntity(spec, isPlayer = false, isEnemy = true, customPos = null, isRemoteAlly = false, callsign = '', liveryId = 'default') {
+            const mesh = createVehicleMesh(spec, isEnemy, isPlayer ? state.selectedLiveryId : liveryId);
             if (isRemoteAlly) attachSquadBeacon(mesh);
 
             let x = 0, y = 0, z = 0;
@@ -1186,23 +1327,26 @@
                     x = (Math.random() - 0.5) * 1800;
                     z = (Math.random() - 0.5) * 1800;
                 } while (getTerrainHeightAt(x, z) > -2.5);
-                y = 0;
+                y = spec.category === 'sub' ? (isPlayer ? -3.5 : -6 - Math.random() * 7) : 0;
             }
 
             mesh.position.set(x, y, z);
             scene.add(mesh);
 
+            const hpMult = (isPlayer && state.difficulty === 'easy') ? 1.65 : 1.0;
+            const totalHp = Math.round(spec.maxHp * hpMult);
+
             const ent = {
                 id: isPlayer ? state.playerId : `${spec.id}-${Math.random().toString(36).slice(2, 6)}`,
-                callsign: callsign || spec.name,
+                callsign: isPlayer ? state.playerName : (callsign || spec.name),
                 spec,
                 mesh,
                 isPlayer,
                 isEnemy,
                 isRemoteAlly,
                 alive: true,
-                hp: spec.maxHp,
-                maxHp: spec.maxHp,
+                hp: totalHp,
+                maxHp: totalHp,
                 speed: spec.speed,
                 yaw: Math.random() * Math.PI * 2,
                 pitch: 0,
@@ -1210,10 +1354,9 @@
                 turretYaw: 0,
                 gunPitch: 0.12,
                 flapAngle: 0,
+                targetDepth: -3.5,
                 fireCooldown: 0.4 + Math.random() * 1.4,
-                splashTimer: 0,
-                spiraling: false,
-                spiralTimer: 0
+                splashTimer: 0
             };
             entities.push(ent);
             return ent;
@@ -1241,7 +1384,6 @@
             if (isShip) origin.addScaledVector(fwd, 13 * (ent.spec.scale || 1));
             origin.y = getOceanWaveHeightAt(origin.x, origin.z) + 0.35;
 
-            // Expanding white foam wake ring
             const ring = new THREE.Mesh(
                 new THREE.RingGeometry(0.8 * scale, 1.9 * scale, 20),
                 new THREE.MeshBasicMaterial({ color: 0xf0f9ff, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
@@ -1251,7 +1393,6 @@
             scene.add(ring);
             particles.push({ mesh: ring, vel: new THREE.Vector3(0, 0, 0), isRing: true, timer: 0, dur: 0.85, scaleRate: 9.5 * scale });
 
-            // Arcing 3D water spray droplets
             const count = isShip ? 5 : 4;
             for (let i = 0; i < count; i++) {
                 const drop = new THREE.Mesh(
@@ -1266,9 +1407,7 @@
                 particles.push({ mesh: drop, vel, gravity: 19.5, timer: 0, dur: 0.58 });
             }
 
-            if (ent.isPlayer && Math.random() < 0.35) {
-                sfx.playWaterSplash();
-            }
+            if (ent.isPlayer && Math.random() < 0.35) sfx.playWaterSplash();
         }
 
         function fireWeapon(shooter, weaponType = 'bullet', isRemoteEcho = false) {
@@ -1278,46 +1417,44 @@
             let dir = new THREE.Vector3(0, 0, 1).applyQuaternion(shooter.mesh.quaternion).normalize();
 
             if (shooter.isPlayer && state.aimWorldPoint && weaponType !== 'nuke') {
-                if (cat === 'tank' && shooter.mesh.userData.turret) {
-                    origin.y += 2.3;
-                } else if (cat === 'ship') {
-                    origin.y += 3.5;
-                }
+                if (cat === 'tank' && shooter.mesh.userData.turret) origin.y += 2.3;
+                else if (cat === 'ship') origin.y += 3.5;
                 dir = state.aimWorldPoint.clone().sub(origin).normalize();
             } else if (!shooter.isPlayer && playerEntity && playerEntity.alive) {
                 const targetPos = playerEntity.mesh.position.clone().add(new THREE.Vector3(
-                    (Math.random() - 0.5) * 16,
-                    (Math.random() - 0.5) * 8,
-                    (Math.random() - 0.5) * 16
+                    (Math.random() - 0.5) * 18,
+                    (Math.random() - 0.5) * 9,
+                    (Math.random() - 0.5) * 18
                 ));
                 origin.y += cat === 'jet' ? 0 : 3.2;
                 dir = targetPos.sub(origin).normalize();
             }
 
+            const dmgMult = (shooter.isPlayer && state.difficulty === 'easy') ? 1.35 : (shooter.isEnemy && state.difficulty === 'easy') ? 0.72 : 1.0;
             const configs = {
-                bullet: { speed: 360, dmg: 135, radius: 0.36, len: 9.5, color: shooter.isEnemy ? 0xf87171 : 0x38bdf8, dur: 1.6, gravity: 0 },
-                shell: { speed: 255, dmg: 440, radius: 0.65, len: 12.0, color: shooter.isEnemy ? 0xfb7185 : 0xfacc15, dur: 2.4, gravity: 14 },
-                mortar: { speed: 165, dmg: 520, radius: 0.9, len: 10.0, color: 0xf97316, dur: 3.4, gravity: 38 },
-                missile: { speed: 285, dmg: 650, radius: 0.72, len: 14.0, color: shooter.isEnemy ? 0xef4444 : 0x22d3ee, dur: 3.2, gravity: 0, homing: true },
+                bullet: { speed: 360, dmg: 135 * dmgMult, radius: 0.36, len: 9.5, color: shooter.isEnemy ? 0xf87171 : 0x38bdf8, dur: 1.6, gravity: 0 },
+                shell: { speed: 255, dmg: 440 * dmgMult, radius: 0.65, len: 12.0, color: shooter.isEnemy ? 0xfb7185 : 0xfacc15, dur: 2.4, gravity: 14 },
+                torpedo: { speed: 132, dmg: 960 * dmgMult, radius: 0.55, len: 11.0, color: 0x22d3ee, dur: 5.5, gravity: 0, homing: true, isTorpedo: true },
+                mortar: { speed: 165, dmg: 520 * dmgMult, radius: 0.9, len: 10.0, color: 0xf97316, dur: 3.4, gravity: 38 },
+                missile: { speed: 285, dmg: 650 * dmgMult, radius: 0.72, len: 14.0, color: shooter.isEnemy ? 0xef4444 : 0x22d3ee, dur: 3.2, gravity: 0, homing: true },
                 nuke: { speed: 195, dmg: 4800, radius: 2.2, len: 18.0, color: 0xf43f5e, dur: 4.5, gravity: 18 }
             };
             const cfg = configs[weaponType] || configs.bullet;
             if (weaponType === 'mortar') dir.y += 0.34;
+            if (weaponType === 'torpedo') {
+                origin.y = Math.min(-2.2, origin.y);
+                dir.y = 0;
+            }
             dir.normalize();
 
-            // Luminous Ballistic Tracer Streak Mesh
             const tracerGeo = new THREE.CylinderGeometry(cfg.radius * 0.45, cfg.radius, cfg.len, 8);
             tracerGeo.rotateX(Math.PI / 2);
-            const projMesh = new THREE.Mesh(
-                tracerGeo,
-                new THREE.MeshBasicMaterial({ color: cfg.color })
-            );
+            const projMesh = new THREE.Mesh(tracerGeo, new THREE.MeshBasicMaterial({ color: cfg.color }));
             const muzzlePos = origin.clone().addScaledVector(dir, 7);
             projMesh.position.copy(muzzlePos);
             projMesh.lookAt(muzzlePos.clone().add(dir));
             scene.add(projMesh);
 
-            // Bright Muzzle Flash & Smoke Puff
             spawnExplosion(muzzlePos, weaponType === 'bullet' ? 2.4 : 5.5, 0xfef08a);
 
             projectiles.push({
@@ -1328,6 +1465,7 @@
                 dmg: cfg.dmg,
                 gravity: cfg.gravity,
                 homing: Boolean(cfg.homing),
+                isTorpedo: Boolean(cfg.isTorpedo),
                 target: shooter.isPlayer ? state.lockedEntity : playerEntity,
                 timer: 0,
                 smokeTimer: 0,
@@ -1335,10 +1473,8 @@
             });
 
             if (shooter.isPlayer) {
-                sfx.playTone(weaponType === 'bullet' ? 540 : 190, 0.11, 'sawtooth', 0.1, 90);
-                if (!isRemoteEcho) {
-                    broadcastNetworkPacket({ type: 'fire', id: state.playerId, weaponType });
-                }
+                sfx.playTone(weaponType === 'bullet' ? 540 : weaponType === 'torpedo' ? 140 : 190, 0.11, 'sawtooth', 0.1, 90);
+                if (!isRemoteEcho) broadcastNetworkPacket({ type: 'fire', id: state.playerId, weaponType });
             }
         }
 
@@ -1350,20 +1486,11 @@
                     new THREE.MeshBasicMaterial({ color: 0xfef08a })
                 );
                 flare.position.copy(playerEntity.mesh.position);
-                const vel = new THREE.Vector3(
-                    (Math.random() - 0.5) * 48,
-                    -8 - Math.random() * 14,
-                    (Math.random() - 0.5) * 48
-                );
+                const vel = new THREE.Vector3((Math.random() - 0.5) * 48, -8 - Math.random() * 14, (Math.random() - 0.5) * 48);
                 scene.add(flare);
                 particles.push({ mesh: flare, vel, gravity: 6, timer: 0, dur: 1.4 });
             }
-            // Break incoming enemy homing missiles
-            projectiles.forEach(p => {
-                if (p.homing && p.shooter && p.shooter.isEnemy) {
-                    p.target = null;
-                }
-            });
+            projectiles.forEach(p => { if (p.homing && p.shooter && p.shooter.isEnemy) p.target = null; });
             document.getElementById('incoming-warning-banner').classList.add('hidden');
             sfx.playTone(820, 0.16, 'square', 0.14, 340);
             showToast('✨ COUNTERMEASURE FLARES DEPLOYED — MISSILE LOCK BROKEN!', 'success');
@@ -1378,7 +1505,7 @@
             const d = NATURAL_DISASTERS.find(item => item.id === disasterId);
             if (!d) return;
             if (state.credits < d.cost) {
-                showToast(`Need $${d.cost.toLocaleString()} Silver Lions! Click +$2,500 Grant.`, 'warning');
+                showToast(`Need $${d.cost.toLocaleString()} Silver Lions! Click FREE +$5,000.`, 'warning');
                 return;
             }
             state.credits -= d.cost;
@@ -1387,7 +1514,7 @@
             updateHUD();
             renderDisastersModal();
             if (state.inBattle) setupCombatWeaponBar();
-            showToast(`${d.icon} Purchased ${d.name}! Press [G] in battle to unleash.`, 'success');
+            showToast(`${d.icon} Purchased ${d.name}! Press [G] in battle (~25% enemy structural damage).`, 'success');
         }
 
         function triggerNaturalDisaster(specificId = null, isRemoteEcho = false) {
@@ -1425,71 +1552,75 @@
 
             const group = new THREE.Group();
             group.position.copy(center);
+            const moveDir = new THREE.Vector3(Math.sin(playerEntity.yaw), 0, Math.cos(playerEntity.yaw)).normalize();
 
             if (d.type === 'tsunami') {
-                const waveWall = new THREE.Mesh(
-                    new THREE.CylinderGeometry(38, 52, 340, 20, 1, false, 0, Math.PI),
-                    new THREE.MeshBasicMaterial({ color: 0x0284c7, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
-                );
-                waveWall.rotation.z = Math.PI / 2;
-                waveWall.position.y = 18;
-                group.add(waveWall);
+                // Realistic Physical 3D Ocean Tsunami Surge + Breaking Whitecap Crest
+                state.tsunamiWave = { active: true, x: center.x, z: center.z, dirX: moveDir.x, dirZ: moveDir.z, height: 28 };
+                oceanUniforms.uTsunamiPos.value.set(center.x, center.z);
+                oceanUniforms.uTsunamiDir.value.set(moveDir.x, moveDir.z);
+                oceanUniforms.uTsunamiHeight.value = 28;
 
-                const crest = new THREE.Mesh(
-                    new THREE.BoxGeometry(345, 12, 24),
-                    new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.92 })
+                const crestFoam = new THREE.Mesh(
+                    new THREE.BoxGeometry(360, 6, 18),
+                    new THREE.MeshBasicMaterial({ color: 0xf0f9ff, transparent: true, opacity: 0.88 })
                 );
-                crest.position.set(0, 48, 8);
-                group.add(crest);
+                crestFoam.position.set(0, 26, 0);
+                group.add(crestFoam);
             } else if (d.type === 'tornado') {
-                for (let s = 0; s < 7; s++) {
-                    const rTop = 10 + s * 9;
-                    const rBot = 4 + s * 7;
+                for (let s = 0; s < 8; s++) {
+                    const rTop = 8 + s * 8;
+                    const rBot = 3 + s * 6;
                     const seg = new THREE.Mesh(
-                        new THREE.CylinderGeometry(rTop, rBot, 34, 18, 1, true),
-                        new THREE.MeshBasicMaterial({ color: s % 2 === 0 ? 0x64748b : 0x94a3b8, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+                        new THREE.CylinderGeometry(rTop, rBot, 32, 20, 1, true),
+                        new THREE.MeshBasicMaterial({ color: s % 2 === 0 ? 0x64748b : 0x94a3b8, transparent: true, opacity: 0.56, side: THREE.DoubleSide })
                     );
-                    seg.position.y = 17 + s * 32;
+                    seg.position.y = 16 + s * 30;
                     group.add(seg);
                 }
             } else if (d.type === 'volcano') {
                 const cone = new THREE.Mesh(
-                    new THREE.ConeGeometry(85, 95, 20),
-                    new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.9 })
+                    new THREE.ConeGeometry(85, 85, 22),
+                    new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.92 })
                 );
-                cone.position.y = 45;
-                group.add(cone);
-
-                const lavaPlume = new THREE.Mesh(
-                    new THREE.CylinderGeometry(18, 6, 190, 14),
-                    new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.9 })
+                cone.position.y = 40;
+                const ashCloud = new THREE.Mesh(
+                    new THREE.SphereGeometry(58, 14, 12),
+                    new THREE.MeshBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.78 })
                 );
-                lavaPlume.position.y = 120;
-                group.add(lavaPlume);
+                ashCloud.position.y = 135;
+                group.add(cone, ashCloud);
+            } else if (d.type === 'storm') {
+                const stormCloud = new THREE.Mesh(
+                    new THREE.CylinderGeometry(130, 150, 26, 20),
+                    new THREE.MeshBasicMaterial({ color: 0x1e293b, transparent: true, opacity: 0.85 })
+                );
+                stormCloud.position.y = 190;
+                group.add(stormCloud);
             } else {
-                const vortexRing = new THREE.Mesh(
-                    new THREE.RingGeometry(25, d.radius * 0.45, 36),
-                    new THREE.MeshBasicMaterial({ color: d.color, side: THREE.DoubleSide, transparent: true, opacity: 0.72 })
+                const craterRing = new THREE.Mesh(
+                    new THREE.RingGeometry(18, d.radius * 0.4, 36),
+                    new THREE.MeshBasicMaterial({ color: 0xf97316, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
                 );
-                vortexRing.rotation.x = -Math.PI / 2;
-                vortexRing.position.y = 4;
-                group.add(vortexRing);
+                craterRing.rotation.x = -Math.PI / 2;
+                craterRing.position.y = 3;
+                group.add(craterRing);
             }
 
             scene.add(group);
-            const moveDir = new THREE.Vector3(Math.sin(playerEntity.yaw), 0, Math.cos(playerEntity.yaw));
             activeDisasters.push({
                 spec: d,
                 mesh: group,
-                vel: moveDir.multiplyScalar(d.type === 'tsunami' ? 68 : 34),
+                vel: moveDir.clone().multiplyScalar(d.type === 'tsunami' ? 62 : 28),
                 timer: 0,
                 dur: 7.5,
-                pulseTimer: 0
+                pulseTimer: 0,
+                hitEntities: new Set()
             });
 
-            state.cameraShake = 2.2;
+            state.cameraShake = 1.6;
             sfx.playExplosion(true);
-            showToast(`${d.icon} ${d.name} UNLEASHED! Allied units are 100% immune!`, 'danger');
+            showToast(`${d.icon} ${d.name} UNLEASHED! Inflicting ~25% structural damage to enemy forces!`, 'warning');
         }
 
         function damageEntity(target, amount, attacker, weaponType = 'bullet') {
@@ -1518,7 +1649,7 @@
         function destroyEntity(target, attacker) {
             if (!target.alive) return;
             target.alive = false;
-            spawnExplosion(target.mesh.position, target.spec.category === 'ship' ? 45 : 26, 0xf97316);
+            spawnExplosion(target.mesh.position, (target.spec.category === 'ship' || target.spec.category === 'sub') ? 45 : 26, 0xf97316);
             sfx.playExplosion(target.spec.category === 'ship');
 
             if (attacker && attacker.isPlayer && target.isEnemy) {
@@ -1544,21 +1675,20 @@
                     scene.remove(target.mesh);
                     const idx = entities.indexOf(target);
                     if (idx !== -1) entities.splice(idx, 1);
-                    if (state.inBattle && target.isEnemy) {
-                        spawnEntity(target.spec, false, true);
-                    }
+                    if (state.inBattle && target.isEnemy) spawnEntity(target.spec, false, true);
                 }, 800);
             }
         }
 
         // =====================================================================
-        // 8. INPUT HANDLING & SQUAD MULTIPLAYER NETWORKING
+        // 8. INPUT HANDLING & 8-PLAYER SQUAD NETWORKING
         // =====================================================================
         const keys = {};
         state.mouseNormX = 0;
         state.mouseNormY = 0;
 
         window.addEventListener('keydown', (e) => {
+            if (document.activeElement && (document.activeElement.tagName === 'INPUT')) return;
             keys[e.code] = true;
             if (!state.inBattle) return;
             if (e.code === 'Digit1') triggerSlotWeapon(1);
@@ -1566,7 +1696,7 @@
             if (e.code === 'Digit3') triggerSlotWeapon(3);
             if (e.code === 'KeyF') deployCountermeasureFlares();
             if (e.code === 'KeyG') triggerNaturalDisaster();
-            if (e.code === 'KeyN') fireWeapon(playerEntity, 'nuke');
+            if (e.code === 'KeyN') window.__ww3FireNuke();
             if (e.code === 'KeyC') cycleCamera();
             if (e.code === 'KeyX' && playerEntity) {
                 playerEntity.pitch = 0;
@@ -1593,19 +1723,18 @@
         function triggerSlotWeapon(slot) {
             if (!playerEntity || !playerEntity.alive) return;
             const cat = playerEntity.spec.category;
-            if (slot === 1) {
-                fireWeapon(playerEntity, cat === 'jet' ? 'bullet' : 'shell');
-            } else if (slot === 2) {
-                fireWeapon(playerEntity, 'missile');
-            } else if (slot === 3) {
-                fireWeapon(playerEntity, 'mortar');
-            }
+            if (slot === 1) fireWeapon(playerEntity, cat === 'jet' ? 'bullet' : cat === 'sub' ? 'torpedo' : 'shell');
+            else if (slot === 2) fireWeapon(playerEntity, 'missile');
+            else if (slot === 3) fireWeapon(playerEntity, 'mortar');
         }
 
         function adjustGunOrFlaps(delta) {
             if (!playerEntity) return;
             if (playerEntity.spec.category === 'jet') {
                 playerEntity.flapAngle = THREE.MathUtils.clamp(playerEntity.flapAngle + delta, -0.5, 0.5);
+            } else if (playerEntity.spec.category === 'sub') {
+                playerEntity.targetDepth = THREE.MathUtils.clamp((playerEntity.targetDepth ?? -3.5) + delta * 18, -22, -1.2);
+                showToast(`🔱 Submarine Depth: ${Math.round(playerEntity.targetDepth)}m`, 'info');
             } else {
                 playerEntity.gunPitch = THREE.MathUtils.clamp(playerEntity.gunPitch + delta, -0.05, 0.85);
             }
@@ -1613,7 +1742,7 @@
 
         function cycleCamera() {
             state.cameraMode = (state.cameraMode + 1) % 3;
-            const labels = ['TACTICAL CHASE CAM', 'COCKPIT / GUNNER OPTIC', 'HIGH ORBITAL COMMAND'];
+            const labels = ['TACTICAL CHASE CAM', 'COCKPIT / PERISCOPE OPTIC', 'HIGH ORBITAL COMMAND'];
             showToast(`🎥 ${labels[state.cameraMode]}`, 'info');
         }
 
@@ -1627,7 +1756,9 @@
                 broadcastNetworkPacket({
                     type: 'hello',
                     id: state.playerId,
+                    name: state.playerName,
                     vehicle: state.selectedVehicle,
+                    liveryId: state.selectedLiveryId,
                     worldIndex: state.worldIndex,
                     isHost: state.isHost
                 });
@@ -1636,9 +1767,7 @@
         }
 
         function broadcastNetworkPacket(pkt) {
-            if (state.channel) {
-                state.channel.postMessage(pkt);
-            }
+            if (state.channel) state.channel.postMessage(pkt);
         }
 
         function handleNetworkPacket(pkt) {
@@ -1648,18 +1777,23 @@
                 const isNew = !state.remotePeers[pkt.id];
                 state.remotePeers[pkt.id] = {
                     id: pkt.id,
+                    name: pkt.name || pkt.id,
                     vehicle: pkt.vehicle || JET_ROSTER[0],
+                    liveryId: pkt.liveryId || 'default',
+                    isHost: Boolean(pkt.isHost),
                     lastSeen: Date.now()
                 };
                 updateLobbySquadUI();
                 if (isNew) {
                     sfx.init();
                     sfx.playTone(660, 0.18, 'sine', 0.14, 880);
-                    showToast(`★ TEAMMATE JOINED SQUAD: ${pkt.id}`, 'success');
+                    showToast(`★ SQUADMATE JOINED: ${pkt.name || pkt.id}`, 'success');
                     broadcastNetworkPacket({
                         type: 'hello',
                         id: state.playerId,
+                        name: state.playerName,
                         vehicle: state.selectedVehicle,
+                        liveryId: state.selectedLiveryId,
                         worldIndex: state.worldIndex,
                         isHost: state.isHost
                     });
@@ -1675,18 +1809,12 @@
 
             let remote = entities.find(e => e.id === pkt.id);
             if (!remote && state.inBattle && pkt.vehicle) {
-                remote = spawnEntity(pkt.vehicle, false, false, null, true, pkt.id);
+                remote = spawnEntity(pkt.vehicle, false, false, null, true, pkt.name || pkt.id, pkt.liveryId || 'default');
             }
             if (!remote) return;
 
-            if (pkt.type === 'fire' && pkt.weaponType) {
-                fireWeapon(remote, pkt.weaponType, true);
-                return;
-            }
-            if (pkt.type === 'disaster' && pkt.disasterId) {
-                triggerNaturalDisaster(pkt.disasterId, true);
-                return;
-            }
+            if (pkt.type === 'fire' && pkt.weaponType) { fireWeapon(remote, pkt.weaponType, true); return; }
+            if (pkt.type === 'disaster' && pkt.disasterId) { triggerNaturalDisaster(pkt.disasterId, true); return; }
             if (typeof pkt.x === 'number') {
                 remote.mesh.position.set(pkt.x, pkt.y, pkt.z);
                 remote.yaw = pkt.yaw || 0;
@@ -1701,30 +1829,42 @@
         }
 
         function updateLobbySquadUI() {
-            const peers = Object.keys(state.remotePeers);
+            const peers = Object.values(state.remotePeers).slice(0, 7);
             const total = 1 + peers.length;
-            const badge = document.getElementById('lobby-squad-list');
             const roleBadge = document.getElementById('lobby-role-badge');
             const deployBtn = document.getElementById('btn-deploy-battle');
             const leaveBtn = document.getElementById('btn-leave-room');
+            const slotsGrid = document.getElementById('party-slots-grid');
 
-            if (peers.length > 0) {
-                badge.textContent = `● ${[state.playerId, ...peers].join(', ')} (${total}/8)`;
-                badge.className = 'text-[11px] font-mono-tech text-emerald-400 font-bold';
-            } else {
-                badge.textContent = `SOLO SQUAD (1/8)`;
-                badge.className = 'text-[11px] font-mono-tech text-cyan-300';
-            }
+            const slots = [
+                { filled: true, name: state.playerName, veh: state.selectedVehicle.name, role: state.isHost ? 'HOST' : 'YOU' },
+                ...peers.map(p => ({ filled: true, name: p.name, veh: p.vehicle.name, role: p.isHost ? 'HOST' : 'WINGMAN' }))
+            ];
+            while (slots.length < 8) slots.push({ filled: false });
+
+            slotsGrid.innerHTML = slots.map((s, idx) => s.filled ? `
+                <div class="bg-slate-950/90 border ${idx === 0 ? 'border-sky-400/60' : 'border-cyan-400/50'} rounded-lg px-2 py-1.5 flex flex-col">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono-tech text-[10px] font-bold text-white truncate">${s.name}</span>
+                        <span class="text-[9px] font-mono-tech px-1 rounded ${s.role === 'HOST' ? 'bg-amber-500/25 text-amber-300' : 'bg-cyan-500/25 text-cyan-300'}">${s.role}</span>
+                    </div>
+                    <span class="text-[9px] text-slate-400 truncate">${s.veh}</span>
+                </div>
+            ` : `
+                <div class="bg-slate-950/40 border border-dashed border-slate-800 rounded-lg px-2 py-2 flex items-center justify-center text-[10px] font-mono-tech text-slate-600">
+                    SLOT ${idx + 1} OPEN
+                </div>
+            `).join('');
 
             if (state.isHost) {
-                roleBadge.textContent = 'HOST COMMANDER';
+                roleBadge.textContent = `HOST COMMANDER (${total}/8)`;
                 roleBadge.className = 'text-[11px] font-mono-tech text-emerald-400 font-bold';
                 deployBtn.disabled = false;
                 deployBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-                deployBtn.textContent = peers.length > 0 ? '▶ LAUNCH SQUAD OPERATION' : '▶ LAUNCH COMBAT OPERATION';
+                deployBtn.textContent = peers.length > 0 ? `▶ LAUNCH SQUAD OPERATION (${total}/8)` : '▶ LAUNCH COMBAT OPERATION';
                 leaveBtn.classList.add('hidden');
             } else {
-                roleBadge.textContent = 'SQUAD WINGMAN (GUEST)';
+                roleBadge.textContent = `SQUAD WINGMAN (${total}/8)`;
                 roleBadge.className = 'text-[11px] font-mono-tech text-amber-300 font-bold';
                 deployBtn.disabled = true;
                 deployBtn.classList.add('opacity-60', 'cursor-not-allowed');
@@ -1752,25 +1892,21 @@
 
             playerEntity = spawnEntity(state.selectedVehicle, true, false);
 
-            // Spawn Allied Squadmates + Enemy Combined Arms (Jets, Tanks & 50-Ship Armada)
-            Object.values(state.remotePeers).forEach(peer => {
-                spawnEntity(peer.vehicle || JET_ROSTER[0], false, false, null, true, peer.id);
+            Object.values(state.remotePeers).slice(0, 7).forEach(peer => {
+                spawnEntity(peer.vehicle || JET_ROSTER[0], false, false, null, true, peer.name || peer.id, peer.liveryId || 'default');
             });
 
             for (let i = 0; i < 6; i++) spawnEntity(JET_ROSTER[(i * 7) % 100], false, false);
-            for (let i = 0; i < 14; i++) spawnEntity(JET_ROSTER[(i * 5 + 3) % 100], false, true);
-            for (let i = 0; i < 14; i++) spawnEntity(TANK_ROSTER[(i * 6 + 2) % 100], false, true);
-            for (let i = 0; i < 18; i++) spawnEntity(SHIP_ROSTER[(i * 2 + 1) % 50], false, true);
+            for (let i = 0; i < 12; i++) spawnEntity(JET_ROSTER[(i * 5 + 3) % 100], false, true);
+            for (let i = 0; i < 12; i++) spawnEntity(TANK_ROSTER[(i * 6 + 2) % 100], false, true);
+            for (let i = 0; i < 16; i++) spawnEntity(SHIP_ROSTER[(i * 2 + 1) % 50], false, true);
+            for (let i = 0; i < 14; i++) spawnEntity(SUB_ROSTER[(i * 3 + 1) % 50], false, true);
 
             setupCombatWeaponBar();
             updateHUD();
 
             if (state.isHost) {
-                broadcastNetworkPacket({
-                    type: 'launch',
-                    id: state.playerId,
-                    worldIndex: state.worldIndex
-                });
+                broadcastNetworkPacket({ type: 'launch', id: state.playerId, worldIndex: state.worldIndex });
             }
         }
 
@@ -1787,7 +1923,6 @@
             oceanUniforms.uTime.value += dt;
 
             if (!state.inBattle || !playerEntity) {
-                // Orbit camera gently around the 3D ocean theater behind the Hangar UI
                 const t = oceanUniforms.uTime.value * 0.14;
                 camera.position.set(Math.cos(t) * 420, 120, Math.sin(t) * 420);
                 camera.lookAt(0, 12, 0);
@@ -1804,7 +1939,6 @@
                 return;
             }
 
-            // Update Explosions
             for (let i = explosions.length - 1; i >= 0; i--) {
                 const ex = explosions[i];
                 ex.timer += dt;
@@ -1818,7 +1952,6 @@
                 }
             }
 
-            // Update Water Splash Droplets, Foam Wake Rings & Flares
             for (let i = particles.length - 1; i >= 0; i--) {
                 const pt = particles[i];
                 pt.timer += dt;
@@ -1838,13 +1971,17 @@
                 }
             }
 
-            // Active Natural Disasters (Wipes out enemy units; player & squad allies are 100% immune)
+            // Realistic Natural Disasters (~25% Structural Damage + Physical Knockback & Wave Surge)
             for (let i = activeDisasters.length - 1; i >= 0; i--) {
                 const dis = activeDisasters[i];
                 dis.timer += dt;
                 dis.pulseTimer -= dt;
                 if (dis.timer >= dis.dur) {
                     scene.remove(dis.mesh);
+                    if (dis.spec.type === 'tsunami') {
+                        state.tsunamiWave.active = false;
+                        oceanUniforms.uTsunamiHeight.value = 0;
+                    }
                     activeDisasters.splice(i, 1);
                     continue;
                 }
@@ -1854,26 +1991,32 @@
                     dis.mesh.rotation.y += 6.5 * dt;
                 } else if (dis.spec.type === 'tsunami') {
                     dis.mesh.lookAt(dis.mesh.position.clone().add(dis.vel));
+                    state.tsunamiWave.x = dis.mesh.position.x;
+                    state.tsunamiWave.z = dis.mesh.position.z;
+                    oceanUniforms.uTsunamiPos.value.set(dis.mesh.position.x, dis.mesh.position.z);
                 }
 
                 if (dis.pulseTimer <= 0) {
-                    dis.pulseTimer = 0.35;
-                    spawnExplosion(
-                        dis.mesh.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 90, 18, (Math.random() - 0.5) * 90)),
-                        28,
-                        dis.spec.color
-                    );
+                    dis.pulseTimer = 0.42;
+                    const fxPos = dis.mesh.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 90, 18, (Math.random() - 0.5) * 90));
+                    spawnExplosion(fxPos, 18, dis.spec.type === 'tsunami' ? 0xe0f2fe : dis.spec.color);
+
                     for (const target of entities) {
-                        if (!target.alive || !target.isEnemy) continue;
+                        if (!target.alive || !target.isEnemy || dis.hitEntities.has(target.id)) continue;
                         const d2d = Math.hypot(target.mesh.position.x - dis.mesh.position.x, target.mesh.position.z - dis.mesh.position.z);
                         if (d2d <= dis.spec.radius) {
-                            damageEntity(target, dis.spec.dmgPerSec * 0.35, playerEntity, 'disaster');
+                            dis.hitEntities.add(target.id);
+                            // Calibrated ~25% structural damage + physical wave/wind pushback
+                            const dmg25 = Math.round(target.maxHp * (dis.spec.damageFraction || 0.25));
+                            damageEntity(target, dmg25, playerEntity, 'disaster');
+                            const pushDir = target.mesh.position.clone().sub(dis.mesh.position).setY(0).normalize();
+                            target.mesh.position.addScaledVector(pushDir, 24);
                         }
                     }
                 }
             }
 
-            // Update Projectiles, Smoke Trails & Check Impacts
+            // Update Projectiles & Torpedoes
             let incomingThreat = false;
             for (let i = projectiles.length - 1; i >= 0; i--) {
                 const p = projectiles[i];
@@ -1886,55 +2029,51 @@
                 }
 
                 if (p.homing && p.target && p.target.alive) {
-                    const desired = p.target.mesh.position.clone().sub(p.mesh.position).normalize().multiplyScalar(p.vel.length());
-                    p.vel.lerp(desired, 3.6 * dt);
+                    const desiredPos = p.target.mesh.position.clone();
+                    if (p.isTorpedo) desiredPos.y = Math.min(-2.0, desiredPos.y);
+                    const desired = desiredPos.sub(p.mesh.position).normalize().multiplyScalar(p.vel.length());
+                    p.vel.lerp(desired, (p.isTorpedo ? 2.6 : 3.6) * dt);
                 }
                 if (p.gravity) p.vel.y -= p.gravity * dt;
                 p.mesh.position.addScaledVector(p.vel, dt);
+                if (p.isTorpedo) p.mesh.position.y = Math.min(-1.8, p.mesh.position.y);
                 p.mesh.lookAt(p.mesh.position.clone().add(p.vel));
 
-                // Billowing Exhaust Smoke Trail for Missiles, Shells & Nukes
-                if ((p.weaponType === 'missile' || p.weaponType === 'nuke' || p.weaponType === 'shell') && p.smokeTimer <= 0) {
-                    p.smokeTimer = p.weaponType === 'missile' ? 0.025 : 0.05;
+                if ((p.isTorpedo || p.weaponType === 'missile' || p.weaponType === 'nuke' || p.weaponType === 'shell') && p.smokeTimer <= 0) {
+                    p.smokeTimer = p.isTorpedo ? 0.032 : (p.weaponType === 'missile' ? 0.025 : 0.05);
                     const smoke = new THREE.Mesh(
-                        new THREE.SphereGeometry(p.weaponType === 'nuke' ? 2.4 : 1.05, 6, 6),
-                        new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.58 })
+                        new THREE.SphereGeometry(p.isTorpedo ? 0.85 : (p.weaponType === 'nuke' ? 2.4 : 1.05), 6, 6),
+                        new THREE.MeshBasicMaterial({ color: p.isTorpedo ? 0xe0f2fe : 0xe2e8f0, transparent: true, opacity: p.isTorpedo ? 0.72 : 0.58 })
                     );
                     smoke.position.copy(p.mesh.position);
                     scene.add(smoke);
-                    particles.push({ mesh: smoke, vel: new THREE.Vector3((Math.random() - 0.5) * 4, 2.5, (Math.random() - 0.5) * 4), timer: 0, dur: 0.65 });
+                    particles.push({ mesh: smoke, vel: new THREE.Vector3((Math.random() - 0.5) * 3, p.isTorpedo ? 4.5 : 2.5, (Math.random() - 0.5) * 3), timer: 0, dur: 0.65 });
                 }
 
                 if (p.shooter && p.shooter.isEnemy && playerEntity && playerEntity.alive) {
-                    if (p.mesh.position.distanceTo(playerEntity.mesh.position) < 260) {
-                        incomingThreat = true;
-                    }
+                    if (p.mesh.position.distanceTo(playerEntity.mesh.position) < 260) incomingThreat = true;
                 }
 
-                // Check Water / Ground Impact with Realistic Splash Column or Crater Shockwave
                 const waveH = getOceanWaveHeightAt(p.mesh.position.x, p.mesh.position.z);
                 const terrH = getTerrainHeightAt(p.mesh.position.x, p.mesh.position.z);
-                const groundY = Math.max(waveH, terrH);
+                const groundY = p.isTorpedo ? terrH : Math.max(waveH, terrH);
                 if (p.mesh.position.y <= groundY) {
-                    const hitWater = waveH >= terrH;
-                    spawnExplosion(p.mesh.position, p.weaponType === 'nuke' ? 85 : (hitWater ? 13 : 11), p.weaponType === 'nuke' ? 0xf43f5e : (hitWater ? 0xe0f2fe : 0xf97316));
-                    if (hitWater) {
-                        // Tall white water geyser plume on shell splashdown
+                    const hitWater = !p.isTorpedo && waveH >= terrH;
+                    spawnExplosion(p.mesh.position, p.weaponType === 'nuke' ? 85 : (hitWater || p.isTorpedo ? 15 : 11), p.weaponType === 'nuke' ? 0xf43f5e : (hitWater || p.isTorpedo ? 0xe0f2fe : 0xf97316));
+                    if (hitWater || p.isTorpedo) {
                         const geyser = new THREE.Mesh(
-                            new THREE.ConeGeometry(3.2, 24, 10),
-                            new THREE.MeshBasicMaterial({ color: 0xf0f9ff, transparent: true, opacity: 0.85 })
+                            new THREE.ConeGeometry(3.6, 26, 10),
+                            new THREE.MeshBasicMaterial({ color: 0xf0f9ff, transparent: true, opacity: 0.88 })
                         );
-                        geyser.position.set(p.mesh.position.x, waveH + 10, p.mesh.position.z);
+                        geyser.position.set(p.mesh.position.x, waveH + 11, p.mesh.position.z);
                         scene.add(geyser);
-                        particles.push({ mesh: geyser, vel: new THREE.Vector3(0, 12, 0), gravity: 24, timer: 0, dur: 0.72 });
+                        particles.push({ mesh: geyser, vel: new THREE.Vector3(0, 12, 0), gravity: 24, timer: 0, dur: 0.75 });
                     }
                     if (p.weaponType === 'nuke') {
                         sfx.playExplosion(true);
                         state.cameraShake = 2.0;
                         entities.forEach(e => {
-                            if (e.alive && e.isEnemy && e.mesh.position.distanceTo(p.mesh.position) < 360) {
-                                damageEntity(e, p.dmg, p.shooter, 'nuke');
-                            }
+                            if (e.alive && e.isEnemy && e.mesh.position.distanceTo(p.mesh.position) < 360) damageEntity(e, p.dmg, p.shooter, 'nuke');
                         });
                     }
                     scene.remove(p.mesh);
@@ -1942,13 +2081,14 @@
                     continue;
                 }
 
-                // Check Vehicle Hit
                 for (const target of entities) {
                     if (!target.alive || target === p.shooter) continue;
                     if (p.shooter && p.shooter.isEnemy === target.isEnemy) continue;
-                    const hitRadius = target.spec.category === 'ship' ? 22 * (target.spec.scale || 1) : 11;
+                    if (p.isTorpedo && target.spec.category === 'jet') continue;
+                    const hitRadius = (target.spec.category === 'ship' || target.spec.category === 'sub') ? 22 * (target.spec.scale || 1) : 11;
                     if (p.mesh.position.distanceTo(target.mesh.position) <= hitRadius) {
-                        spawnExplosion(p.mesh.position, p.weaponType === 'nuke' ? 85 : 14, 0xf97316);
+                        spawnExplosion(p.mesh.position, p.weaponType === 'nuke' ? 85 : (p.isTorpedo ? 24 : 14), p.isTorpedo ? 0x38bdf8 : 0xf97316);
+                        if (p.isTorpedo) sfx.playExplosion(true);
                         damageEntity(target, p.dmg, p.shooter, p.weaponType);
                         scene.remove(p.mesh);
                         projectiles.splice(i, 1);
@@ -1961,7 +2101,7 @@
             if (incomingThreat) warnBanner.classList.remove('hidden');
             else warnBanner.classList.add('hidden');
 
-            // Update All Entities (Player + Enemy AI + Squad Allies)
+            // Update All Entities
             for (const e of entities) {
                 if (!e.alive) continue;
                 e.fireCooldown = Math.max(0, e.fireCooldown - dt);
@@ -1970,9 +2110,7 @@
                 const cat = e.spec.category;
                 if (e.isPlayer) {
                     if (cat === 'jet') {
-                        const throttleMult = (keys['ShiftLeft'] || keys['ShiftRight']) ? 1.48
-                            : (keys['ControlLeft'] || keys['ControlRight']) ? 0.62
-                            : 1.0;
+                        const throttleMult = (keys['ShiftLeft'] || keys['ShiftRight']) ? 1.48 : (keys['ControlLeft'] || keys['ControlRight']) ? 0.62 : 1.0;
                         e.speed = THREE.MathUtils.lerp(e.speed, e.spec.speed * throttleMult, 3.2 * dt);
 
                         const keyTurnLeft = keys['KeyA'] || keys['ArrowLeft'];
@@ -1982,43 +2120,28 @@
                         const usingKeys = keyTurnLeft || keyTurnRight || keyPitchUp || keyPitchDown;
 
                         if (state.difficulty === 'easy') {
-                            let yawRate = 0;
-                            let targetRoll = 0;
-                            let targetPitch = e.pitch;
-
+                            let yawRate = 0, targetRoll = 0, targetPitch = e.pitch;
                             if (usingKeys) {
                                 state.mouseAimActive = false;
                                 if (keyTurnLeft) { yawRate = 1.65; targetRoll = -0.78; }
                                 else if (keyTurnRight) { yawRate = -1.65; targetRoll = 0.78; }
-
                                 if (keyPitchUp) targetPitch = THREE.MathUtils.clamp(e.pitch - 1.45 * dt, -0.85, 0.85);
                                 else if (keyPitchDown) targetPitch = THREE.MathUtils.clamp(e.pitch + 1.45 * dt, -0.85, 0.85);
                             } else if (state.mouseAimActive) {
-                                const deadzone = 0.08;
-                                const mx = Math.abs(state.mouseNormX) > deadzone ? state.mouseNormX : 0;
-                                const my = Math.abs(state.mouseNormY) > deadzone ? state.mouseNormY : 0;
+                                const mx = Math.abs(state.mouseNormX) > 0.08 ? state.mouseNormX : 0;
+                                const my = Math.abs(state.mouseNormY) > 0.08 ? state.mouseNormY : 0;
                                 yawRate = -mx * 1.55;
                                 targetRoll = THREE.MathUtils.clamp(mx * 0.95, -0.88, 0.88);
                                 targetPitch = THREE.MathUtils.clamp(my * 0.68, -0.78, 0.78);
                             }
-
                             e.yaw += yawRate * dt;
                             e.roll = THREE.MathUtils.lerp(e.roll, targetRoll, 7.5 * dt);
                             e.pitch = THREE.MathUtils.lerp(e.pitch, targetPitch, 6.5 * dt);
                         } else {
-                            let rollInput = 0;
-                            let pitchInput = 0;
-                            if (keyTurnLeft) rollInput -= 1;
-                            if (keyTurnRight) rollInput += 1;
-                            if (keyPitchUp) pitchInput -= 1;
-                            if (keyPitchDown) pitchInput += 1;
-
-                            if (rollInput !== 0) e.roll = THREE.MathUtils.clamp(e.roll + rollInput * 2.1 * dt, -1.45, 1.45);
-                            else e.roll = THREE.MathUtils.lerp(e.roll, 0, 0.45 * dt);
-
-                            if (pitchInput !== 0) e.pitch = THREE.MathUtils.clamp(e.pitch + pitchInput * 1.35 * dt, -0.92, 0.92);
-                            else e.pitch = THREE.MathUtils.lerp(e.pitch, -e.flapAngle * 0.18, 0.8 * dt);
-
+                            let rollInput = (keyTurnRight ? 1 : 0) - (keyTurnLeft ? 1 : 0);
+                            let pitchInput = (keyPitchDown ? 1 : 0) - (keyPitchUp ? 1 : 0);
+                            e.roll = rollInput !== 0 ? THREE.MathUtils.clamp(e.roll + rollInput * 2.1 * dt, -1.45, 1.45) : THREE.MathUtils.lerp(e.roll, 0, 0.45 * dt);
+                            e.pitch = pitchInput !== 0 ? THREE.MathUtils.clamp(e.pitch + pitchInput * 1.35 * dt, -0.92, 0.92) : THREE.MathUtils.lerp(e.pitch, -e.flapAngle * 0.18, 0.8 * dt);
                             e.yaw -= Math.sin(e.roll) * 1.45 * dt;
                         }
 
@@ -2030,26 +2153,10 @@
                         e.mesh.rotation.x = e.pitch;
                         e.mesh.rotation.z = e.roll;
 
-                        if (e.mesh.userData.flaps) {
-                            e.mesh.userData.flaps.forEach(f => { f.rotation.x = e.flapAngle; });
-                        }
+                        if (e.mesh.userData.flaps) e.mesh.userData.flaps.forEach(f => { f.rotation.x = e.flapAngle; });
                         if (e.mesh.userData.burners) {
                             const abScale = (keys['ShiftLeft'] || keys['ShiftRight']) ? 1.85 : 0.85 + Math.sin(oceanUniforms.uTime.value * 30) * 0.12;
                             e.mesh.userData.burners.forEach(b => { b.scale.set(1, abScale, 1); });
-                        }
-
-                        // Wingtip Condensation Vapor Trails on High-Speed / Banking Flight
-                        if (Math.abs(e.roll) > 0.25 || (keys['ShiftLeft'] || keys['ShiftRight'])) {
-                            [-5.5, 5.5].forEach(wx => {
-                                const tipPos = new THREE.Vector3(wx, 0, -2.1).applyMatrix4(e.mesh.matrixWorld);
-                                const vTrail = new THREE.Mesh(
-                                    new THREE.SphereGeometry(0.28, 5, 5),
-                                    new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.48 })
-                                );
-                                vTrail.position.copy(tipPos);
-                                scene.add(vTrail);
-                                particles.push({ mesh: vTrail, vel: new THREE.Vector3(0, 0, 0), timer: 0, dur: 0.55 });
-                            });
                         }
 
                         const fwd = new THREE.Vector3(0, 0, 1).applyQuaternion(e.mesh.quaternion);
@@ -2057,32 +2164,19 @@
                         e.mesh.position.y += e.flapAngle * 9.5 * dt;
 
                         const floorH = Math.max(8, getTerrainHeightAt(e.mesh.position.x, e.mesh.position.z) + 8);
-                        if (e.mesh.position.y < floorH) {
-                            e.mesh.position.y = floorH;
-                            if (e.pitch > 0) e.pitch = THREE.MathUtils.lerp(e.pitch, 0, 8 * dt);
-                        }
-                        if (e.mesh.position.y > 950) {
-                            e.mesh.position.y = 950;
-                            if (e.pitch < 0) e.pitch = THREE.MathUtils.lerp(e.pitch, 0, 6 * dt);
-                        }
+                        if (e.mesh.position.y < floorH) { e.mesh.position.y = floorH; if (e.pitch > 0) e.pitch = THREE.MathUtils.lerp(e.pitch, 0, 8 * dt); }
+                        if (e.mesh.position.y > 950) { e.mesh.position.y = 950; if (e.pitch < 0) e.pitch = THREE.MathUtils.lerp(e.pitch, 0, 6 * dt); }
 
-                        if (keys['Space'] && e.fireCooldown <= 0) {
-                            fireWeapon(e, 'bullet');
-                            e.fireCooldown = 0.12;
-                        }
+                        if (keys['Space'] && e.fireCooldown <= 0) { fireWeapon(e, 'bullet'); e.fireCooldown = 0.12; }
                     } else if (cat === 'tank') {
-                        let move = 0;
-                        if (keys['KeyW'] || keys['ArrowUp']) move += 1;
-                        if (keys['KeyS'] || keys['ArrowDown']) move -= 0.75;
+                        let move = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 0.75 : 0);
                         if (keys['KeyA'] || keys['ArrowLeft']) e.yaw += 1.25 * dt;
                         if (keys['KeyD'] || keys['ArrowRight']) e.yaw -= 1.25 * dt;
                         if (keys['KeyE']) adjustGunOrFlaps(0.65 * dt);
                         if (keys['KeyQ']) adjustGunOrFlaps(-0.65 * dt);
 
-                        const targetTurretYaw = -state.mouseNormX * Math.PI;
-                        const targetGunPitch = THREE.MathUtils.clamp(0.1 - state.mouseNormY * 0.45, -0.05, 0.8);
-                        e.turretYaw = THREE.MathUtils.lerp(e.turretYaw, targetTurretYaw, 10.0 * dt);
-                        e.gunPitch = THREE.MathUtils.lerp(e.gunPitch, targetGunPitch, 10.0 * dt);
+                        e.turretYaw = THREE.MathUtils.lerp(e.turretYaw, -state.mouseNormX * Math.PI, 10.0 * dt);
+                        e.gunPitch = THREE.MathUtils.lerp(e.gunPitch, THREE.MathUtils.clamp(0.1 - state.mouseNormY * 0.45, -0.05, 0.8), 10.0 * dt);
 
                         const fwd = new THREE.Vector3(Math.sin(e.yaw), 0, Math.cos(e.yaw));
                         e.mesh.position.addScaledVector(fwd, move * e.spec.speed * dt);
@@ -2091,69 +2185,67 @@
 
                         if (groundH <= 0.35) {
                             e.mesh.position.y = Math.max(-0.4, waveH * 0.65);
-                            e.mesh.rotation.x = Math.sin(oceanUniforms.uTime.value * 2.1 + e.mesh.position.z * 0.03) * 0.04;
-                            e.mesh.rotation.z = Math.cos(oceanUniforms.uTime.value * 1.9 + e.mesh.position.x * 0.03) * 0.04;
-                            if (Math.abs(move) > 0.05) {
-                                spawnWaterSplashWake(e, Math.abs(move) * e.spec.speed, dt);
-                            }
+                            if (Math.abs(move) > 0.05) spawnWaterSplashWake(e, Math.abs(move) * e.spec.speed, dt);
                         } else {
                             e.mesh.position.y = groundH;
-                            e.mesh.rotation.x = 0;
-                            e.mesh.rotation.z = 0;
                         }
                         e.mesh.rotation.y = e.yaw;
                         if (e.mesh.userData.turret) e.mesh.userData.turret.rotation.y = e.turretYaw;
                         if (e.mesh.userData.barrelPivot) e.mesh.userData.barrelPivot.rotation.x = -e.gunPitch;
-                        if (keys['Space'] && e.fireCooldown <= 0) {
-                            triggerSlotWeapon(1);
-                            e.fireCooldown = 0.65;
+                        if (keys['Space'] && e.fireCooldown <= 0) { triggerSlotWeapon(1); e.fireCooldown = 0.65; }
+                    } else if (cat === 'sub') {
+                        let move = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 0.65 : 0);
+                        if (keys['KeyA'] || keys['ArrowLeft']) e.yaw += 0.58 * dt;
+                        if (keys['KeyD'] || keys['ArrowRight']) e.yaw -= 0.58 * dt;
+                        if (keys['KeyE']) e.targetDepth = THREE.MathUtils.clamp((e.targetDepth ?? -3.5) + 8 * dt, -22, -1.2);
+                        if (keys['KeyQ']) e.targetDepth = THREE.MathUtils.clamp((e.targetDepth ?? -3.5) - 8 * dt, -22, -1.2);
+
+                        const fwd = new THREE.Vector3(Math.sin(e.yaw), 0, Math.cos(e.yaw));
+                        const nextPos = e.mesh.position.clone().addScaledVector(fwd, move * e.spec.speed * dt);
+                        if (getTerrainHeightAt(nextPos.x, nextPos.z) < -1.5) {
+                            e.mesh.position.x = nextPos.x;
+                            e.mesh.position.z = nextPos.z;
+                            if (Math.abs(move) > 0.05 && (e.targetDepth ?? -3.5) > -5.5) spawnWaterSplashWake(e, Math.abs(move) * e.spec.speed, dt);
                         }
+                        const desiredY = e.targetDepth ?? -3.5;
+                        const prevY = e.mesh.position.y;
+                        e.mesh.position.y = THREE.MathUtils.lerp(e.mesh.position.y, desiredY, 3.0 * dt);
+                        e.pitch = THREE.MathUtils.clamp(-(e.mesh.position.y - prevY) * 1.8, -0.35, 0.35);
+                        e.mesh.rotation.order = 'YXZ';
+                        e.mesh.rotation.y = e.yaw;
+                        e.mesh.rotation.x = e.pitch;
+                        if (e.mesh.userData.propeller) e.mesh.userData.propeller.rotation.z += (6 + Math.abs(move) * 18) * dt;
+                        if (keys['Space'] && e.fireCooldown <= 0) { triggerSlotWeapon(1); e.fireCooldown = 0.85; }
                     } else {
-                        let move = 0;
-                        if (keys['KeyW'] || keys['ArrowUp']) move += 1;
-                        if (keys['KeyS'] || keys['ArrowDown']) move -= 0.6;
+                        let move = (keys['KeyW'] || keys['ArrowUp'] ? 1 : 0) - (keys['KeyS'] || keys['ArrowDown'] ? 0.6 : 0);
                         if (keys['KeyA'] || keys['ArrowLeft']) e.yaw += 0.42 * dt;
                         if (keys['KeyD'] || keys['ArrowRight']) e.yaw -= 0.42 * dt;
                         if (keys['KeyE']) adjustGunOrFlaps(0.55 * dt);
                         if (keys['KeyQ']) adjustGunOrFlaps(-0.55 * dt);
 
-                        const targetShipTurretYaw = -state.mouseNormX * Math.PI;
-                        const targetShipGunPitch = THREE.MathUtils.clamp(0.12 - state.mouseNormY * 0.45, -0.04, 0.78);
-                        e.turretYaw = THREE.MathUtils.lerp(e.turretYaw, targetShipTurretYaw, 10.0 * dt);
-                        e.gunPitch = THREE.MathUtils.lerp(e.gunPitch, targetShipGunPitch, 10.0 * dt);
+                        e.turretYaw = THREE.MathUtils.lerp(e.turretYaw, -state.mouseNormX * Math.PI, 10.0 * dt);
+                        e.gunPitch = THREE.MathUtils.lerp(e.gunPitch, THREE.MathUtils.clamp(0.12 - state.mouseNormY * 0.45, -0.04, 0.78), 10.0 * dt);
 
                         const fwd = new THREE.Vector3(Math.sin(e.yaw), 0, Math.cos(e.yaw));
                         const nextPos = e.mesh.position.clone().addScaledVector(fwd, move * e.spec.speed * dt);
                         if (getTerrainHeightAt(nextPos.x, nextPos.z) < -0.5) {
                             e.mesh.position.x = nextPos.x;
                             e.mesh.position.z = nextPos.z;
-                            if (Math.abs(move) > 0.05) {
-                                spawnWaterSplashWake(e, Math.abs(move) * e.spec.speed, dt);
-                            }
+                            if (Math.abs(move) > 0.05) spawnWaterSplashWake(e, Math.abs(move) * e.spec.speed, dt);
                         }
-                        const shipWaveY = getOceanWaveHeightAt(e.mesh.position.x, e.mesh.position.z);
-                        e.mesh.position.y = shipWaveY * 0.62;
+                        e.mesh.position.y = getOceanWaveHeightAt(e.mesh.position.x, e.mesh.position.z) * 0.62;
                         e.mesh.rotation.order = 'YXZ';
                         e.mesh.rotation.y = e.yaw;
-                        e.mesh.rotation.x = Math.cos(oceanUniforms.uTime.value * 1.6 + e.mesh.position.z * 0.025) * 0.032;
-                        e.mesh.rotation.z = Math.sin(oceanUniforms.uTime.value * 1.4 + e.mesh.position.x * 0.025) * 0.038;
                         if (e.mesh.userData.radarBar) e.mesh.userData.radarBar.rotation.y += 2.2 * dt;
                         if (e.mesh.userData.fwdTurret) e.mesh.userData.fwdTurret.rotation.y = e.turretYaw;
                         if (e.mesh.userData.gunPivot) e.mesh.userData.gunPivot.rotation.x = -e.gunPitch;
                         if (e.mesh.userData.aftTurret) e.mesh.userData.aftTurret.rotation.y = e.turretYaw;
                         if (e.mesh.userData.aftGunPivot) e.mesh.userData.aftGunPivot.rotation.x = e.gunPitch;
-                        if (keys['Space'] && e.fireCooldown <= 0) {
-                            triggerSlotWeapon(1);
-                            e.fireCooldown = 0.7;
-                        }
+                        if (keys['Space'] && e.fireCooldown <= 0) { triggerSlotWeapon(1); e.fireCooldown = 0.7; }
                     }
                 } else if (!e.isRemoteAlly) {
-                    // Active AI Combat Movement & Firing at Player
                     const distToPlayer = e.mesh.position.distanceTo(playerEntity.mesh.position);
-                    const toPlayerYaw = Math.atan2(
-                        playerEntity.mesh.position.x - e.mesh.position.x,
-                        playerEntity.mesh.position.z - e.mesh.position.z
-                    );
+                    const toPlayerYaw = Math.atan2(playerEntity.mesh.position.x - e.mesh.position.x, playerEntity.mesh.position.z - e.mesh.position.z);
 
                     if (cat === 'jet') {
                         if (e.isEnemy && distToPlayer < 950) {
@@ -2170,10 +2262,9 @@
                         e.mesh.rotation.order = 'YXZ';
                         e.mesh.rotation.y = e.yaw;
                         e.mesh.rotation.z = e.roll;
-
                         if (e.isEnemy && distToPlayer < 720 && e.fireCooldown <= 0) {
                             fireWeapon(e, Math.random() < 0.25 ? 'missile' : 'bullet');
-                            e.fireCooldown = 1.9 + Math.random() * 1.4;
+                            e.fireCooldown = 2.0 + Math.random() * 1.4;
                         }
                     } else if (cat === 'tank') {
                         const fwd = new THREE.Vector3(Math.sin(e.yaw), 0, Math.cos(e.yaw));
@@ -2186,12 +2277,27 @@
                             e.yaw += Math.PI * 0.7;
                         }
                         e.mesh.rotation.y = e.yaw;
-                        if (e.mesh.userData.turret) {
-                            e.mesh.userData.turret.rotation.y = toPlayerYaw - e.yaw;
-                        }
+                        if (e.mesh.userData.turret) e.mesh.userData.turret.rotation.y = toPlayerYaw - e.yaw;
                         if (e.isEnemy && distToPlayer < 650 && e.fireCooldown <= 0) {
                             fireWeapon(e, 'shell');
                             e.fireCooldown = 2.6 + Math.random() * 1.6;
+                        }
+                    } else if (cat === 'sub') {
+                        const fwd = new THREE.Vector3(Math.sin(e.yaw), 0, Math.cos(e.yaw));
+                        const np = e.mesh.position.clone().addScaledVector(fwd, 12 * dt);
+                        if (getTerrainHeightAt(np.x, np.z) < -1.5 && Math.hypot(np.x, np.z) < 1650) {
+                            e.mesh.position.x = np.x;
+                            e.mesh.position.z = np.z;
+                        } else {
+                            e.yaw += Math.PI * 0.65;
+                        }
+                        e.mesh.position.y = -4.5 + Math.sin(oceanUniforms.uTime.value * 1.2 + e.mesh.position.x * 0.02) * 1.8;
+                        e.mesh.rotation.order = 'YXZ';
+                        e.mesh.rotation.y = e.yaw;
+                        if (e.mesh.userData.propeller) e.mesh.userData.propeller.rotation.z += 16 * dt;
+                        if (e.isEnemy && distToPlayer < 950 && playerEntity.mesh.position.y < 14 && e.fireCooldown <= 0) {
+                            fireWeapon(e, 'torpedo');
+                            e.fireCooldown = 3.2 + Math.random() * 1.6;
                         }
                     } else {
                         const fwd = new THREE.Vector3(Math.sin(e.yaw), 0, Math.cos(e.yaw));
@@ -2202,14 +2308,10 @@
                         } else {
                             e.yaw += Math.PI * 0.6;
                         }
-                        const aiWaveY = getOceanWaveHeightAt(e.mesh.position.x, e.mesh.position.z);
-                        e.mesh.position.y = aiWaveY * 0.62;
+                        e.mesh.position.y = getOceanWaveHeightAt(e.mesh.position.x, e.mesh.position.z) * 0.62;
                         e.mesh.rotation.order = 'YXZ';
                         e.mesh.rotation.y = e.yaw;
-                        e.mesh.rotation.x = Math.cos(oceanUniforms.uTime.value * 1.6 + e.mesh.position.z * 0.025) * 0.03;
-                        e.mesh.rotation.z = Math.sin(oceanUniforms.uTime.value * 1.4 + e.mesh.position.x * 0.025) * 0.035;
                         if (e.mesh.userData.radarBar) e.mesh.userData.radarBar.rotation.y += 2.2 * dt;
-
                         if (e.isEnemy && distToPlayer < 880 && e.fireCooldown <= 0) {
                             fireWeapon(e, Math.random() < 0.28 ? 'missile' : 'shell');
                             e.fireCooldown = 2.4 + Math.random() * 1.5;
@@ -2218,7 +2320,7 @@
                 }
             }
 
-            // Capture Zone Domination Logic
+            // Capture Zone Domination
             state.captureZones.forEach((z, idx) => {
                 const dist = Math.hypot(playerEntity.mesh.position.x - z.x, playerEntity.mesh.position.z - z.z);
                 if (dist <= z.radius && playerEntity.mesh.position.y < 180) {
@@ -2244,12 +2346,12 @@
                 }
             });
 
-            // Camera Positioning & Dynamic Crosshair Projection
+            // Camera Positioning
             const pPos = playerEntity.mesh.position;
             const cat = playerEntity.spec.category;
             let camOffset = new THREE.Vector3(0, 7.5, -24);
             if (cat === 'tank') camOffset.set(0, 6.2, -16.5);
-            if (cat === 'ship') {
+            if (cat === 'ship' || cat === 'sub') {
                 const s = playerEntity.spec.scale || 1;
                 camOffset.set(0, 14 * s, -36 * s);
             }
@@ -2257,11 +2359,9 @@
             if (state.cameraMode === 2) camOffset.set(0, 85, -95);
 
             const rotMat = new THREE.Matrix4().makeRotationY(playerEntity.yaw);
-            if (cat === 'jet' && state.cameraMode !== 2) {
-                rotMat.multiply(new THREE.Matrix4().makeRotationX(playerEntity.pitch * 0.65));
-            }
+            if (cat === 'jet' && state.cameraMode !== 2) rotMat.multiply(new THREE.Matrix4().makeRotationX(playerEntity.pitch * 0.65));
             const desiredCamPos = pPos.clone().add(camOffset.applyMatrix4(rotMat));
-            desiredCamPos.y = Math.max(getTerrainHeightAt(desiredCamPos.x, desiredCamPos.z) + 3.5, desiredCamPos.y);
+            if (cat !== 'sub') desiredCamPos.y = Math.max(getTerrainHeightAt(desiredCamPos.x, desiredCamPos.z) + 3.5, desiredCamPos.y);
 
             if (state.cameraShake > 0) {
                 desiredCamPos.x += (Math.random() - 0.5) * state.cameraShake * 3.5;
@@ -2271,9 +2371,11 @@
 
             camera.position.lerp(desiredCamPos, 11 * dt);
 
-            // Compute True Bore-Sight Vector & Aim Point
             let boreDir = new THREE.Vector3(0, 0, 1).applyQuaternion(playerEntity.mesh.quaternion).normalize();
-            if (cat === 'tank' || cat === 'ship') {
+            if (cat === 'sub') {
+                const totalYaw = playerEntity.yaw - state.mouseNormX * 0.85;
+                boreDir = new THREE.Vector3(Math.sin(totalYaw), 0, Math.cos(totalYaw)).normalize();
+            } else if (cat === 'tank' || cat === 'ship') {
                 const totalYaw = playerEntity.yaw + playerEntity.turretYaw;
                 boreDir = new THREE.Vector3(
                     Math.sin(totalYaw) * Math.cos(playerEntity.gunPitch),
@@ -2282,20 +2384,18 @@
                 ).normalize();
             }
 
-            const lookTarget = pPos.clone().addScaledVector(boreDir, 120);
-            camera.lookAt(lookTarget);
-
-            // Project Dynamic Crosshairs & Target Lock Brackets
+            camera.lookAt(pPos.clone().addScaledVector(boreDir, 120));
             updateCrosshairsAndTargets(pPos, boreDir);
 
-            // Sync Squad Telemetry
             netSyncTimer -= dt;
             if (netSyncTimer <= 0) {
                 netSyncTimer = 0.08;
                 broadcastNetworkPacket({
                     type: 'sync',
                     id: state.playerId,
+                    name: state.playerName,
                     vehicle: state.selectedVehicle,
+                    liveryId: state.selectedLiveryId,
                     x: pPos.x,
                     y: pPos.y,
                     z: pPos.z,
@@ -2306,12 +2406,11 @@
                 });
             }
 
-            // Update Telemetry HUD & Radar
             document.getElementById('hud-veh-name').textContent = playerEntity.spec.name;
             document.getElementById('hud-hp-text').textContent = Math.round(playerEntity.hp);
             document.getElementById('hud-hp-bar').style.width = `${Math.max(0, (playerEntity.hp / playerEntity.maxHp) * 100)}%`;
             document.getElementById('hud-speed-text').textContent = Math.round(playerEntity.speed);
-            document.getElementById('hud-alt-text').textContent = Math.max(0, Math.round(pPos.y));
+            document.getElementById('hud-alt-text').textContent = Math.round(pPos.y);
             drawRadar();
 
             skyMesh.position.copy(camera.position);
@@ -2326,7 +2425,7 @@
             const boreEl = document.getElementById('boresight-reticle');
 
             let rx = 0, ry = 0;
-            if (cat === 'ship' || cat === 'tank') {
+            if (cat === 'ship' || cat === 'tank' || cat === 'sub') {
                 rx = Math.max(-0.85, Math.min(0.85, state.mouseNormX * 0.45)) * (window.innerWidth * 0.5);
                 ry = Math.max(-0.75, Math.min(0.75, state.mouseNormY * 0.45)) * (window.innerHeight * 0.5);
             } else if (cat === 'jet' && state.difficulty === 'easy' && state.mouseAimActive) {
@@ -2344,9 +2443,8 @@
                 boreEl.style.top = `${by}px`;
             }
 
-            // Find Closest Target Near Crosshair for Lock-On & Accurate Ballistics
-            let bestTarget = null;
-            let bestScore = 9999;
+            const lockRadius = state.difficulty === 'easy' ? 135 : 95;
+            let bestTarget = null, bestScore = 9999;
             const labelLayer = document.getElementById('target-labels-layer');
             labelLayer.innerHTML = '';
             const squadRows = [];
@@ -2363,11 +2461,9 @@
                 const sx = (proj.x * 0.5 + 0.5) * window.innerWidth;
                 const sy = (-proj.y * 0.5 + 0.5) * window.innerHeight;
 
-                if (e.isEnemy && dist < 1600) {
-                    const aimCenterX = window.innerWidth * 0.5 + rx;
-                    const aimCenterY = window.innerHeight * 0.5 + ry;
-                    const screenDist = Math.hypot(sx - aimCenterX, sy - aimCenterY);
-                    if (screenDist < 95 && screenDist < bestScore) {
+                if (e.isEnemy && dist < 1650) {
+                    const screenDist = Math.hypot(sx - (window.innerWidth * 0.5 + rx), sy - (window.innerHeight * 0.5 + ry));
+                    if (screenDist < lockRadius && screenDist < bestScore) {
                         bestScore = screenDist;
                         bestTarget = e;
                     }
@@ -2461,6 +2557,18 @@
             document.getElementById('hud-mode-pill').textContent = state.difficulty.toUpperCase();
         }
 
+        function renderLiverySwatches() {
+            const bar = document.getElementById('livery-swatch-bar');
+            bar.innerHTML = LIVERY_SCHEMES.map(l => `
+                <button onclick="window.__ww3SelectLivery('${l.id}')" title="${l.name}" class="w-5 h-5 rounded-full border-2 cursor-pointer transition ${state.selectedLiveryId === l.id ? 'border-white scale-110' : 'border-slate-700 opacity-80 hover:opacity-100'}" style="background:${l.swatch}"></button>
+            `).join('');
+        }
+        window.__ww3SelectLivery = (id) => {
+            state.selectedLiveryId = id;
+            renderLiverySwatches();
+            updateHangarPreview(state.selectedVehicle);
+        };
+
         function renderWorldButtons() {
             const grid = document.getElementById('world-selector-grid');
             grid.innerHTML = WORLDS.map((w, idx) => `
@@ -2476,7 +2584,10 @@
 
         function renderRoster() {
             const query = document.getElementById('roster-search').value.trim().toLowerCase();
-            const list = state.activeCategory === 'jet' ? JET_ROSTER : state.activeCategory === 'tank' ? TANK_ROSTER : SHIP_ROSTER;
+            const list = state.activeCategory === 'jet' ? JET_ROSTER
+                : state.activeCategory === 'tank' ? TANK_ROSTER
+                : state.activeCategory === 'ship' ? SHIP_ROSTER
+                : SUB_ROSTER;
             const filtered = query ? list.filter(v => v.name.toLowerCase().includes(query) || v.squadron.toLowerCase().includes(query)) : list;
 
             document.getElementById('roster-grid').innerHTML = filtered.map(v => {
@@ -2492,48 +2603,50 @@
         }
 
         window.__ww3SelectVehicle = (id) => {
-            const all = [...JET_ROSTER, ...TANK_ROSTER, ...SHIP_ROSTER];
+            const all = [...JET_ROSTER, ...TANK_ROSTER, ...SHIP_ROSTER, ...SUB_ROSTER];
             const found = all.find(v => v.id === id);
             if (!found) return;
             state.selectedVehicle = found;
             renderRoster();
             updateHangarPreview(found);
+            updateLobbySquadUI();
         };
 
         function setCategoryTab(cat) {
             state.activeCategory = cat;
-            ['jet', 'tank', 'ship'].forEach(c => {
+            ['jet', 'tank', 'ship', 'sub'].forEach(c => {
                 const btn = document.getElementById(`tab-cat-${c}`);
                 btn.className = c === cat
                     ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white cursor-pointer'
                     : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer';
             });
-            const defaultVeh = cat === 'jet' ? JET_ROSTER[0] : cat === 'tank' ? TANK_ROSTER[0] : SHIP_ROSTER[0];
+            const defaultVeh = cat === 'jet' ? JET_ROSTER[0] : cat === 'tank' ? TANK_ROSTER[0] : cat === 'ship' ? SHIP_ROSTER[0] : SUB_ROSTER[0];
             state.selectedVehicle = defaultVeh;
             renderRoster();
             updateHangarPreview(defaultVeh);
+            updateLobbySquadUI();
         }
 
         function setFlightMode(mode) {
             state.difficulty = mode;
             const isEasy = mode === 'easy';
-            document.getElementById('difficulty-badge').textContent = isEasy ? 'ARCADE MOUSE-AIM' : 'HARD SIM STICK';
+            document.getElementById('difficulty-badge').textContent = isEasy ? 'EASY (+65% HP & ASSIST)' : 'HARD SIM STICK';
             document.getElementById('btn-mode-easy').className = isEasy
                 ? 'py-2 px-2.5 rounded-lg border text-xs font-bold cursor-pointer bg-emerald-500/20 border-emerald-400 text-emerald-200'
                 : 'py-2 px-2.5 rounded-lg border text-xs font-bold cursor-pointer bg-slate-950/70 border-slate-700 text-slate-400';
             document.getElementById('btn-mode-hard').className = !isEasy
                 ? 'py-2 px-2.5 rounded-lg border text-xs font-bold cursor-pointer bg-amber-500/20 border-amber-400 text-amber-200'
                 : 'py-2 px-2.5 rounded-lg border text-xs font-bold cursor-pointer bg-slate-950/70 border-slate-700 text-slate-400';
-            document.getElementById('mode-desc-text').textContent = isEasy
-                ? 'Point your cursor or use W/A/S/D & Arrows — your fighter banks and holds pitch cleanly.'
-                : 'Realistic aerodynamic flight: coordinated bank-to-turn physics, persistent flaps, and direct stick control.';
+            updateHangarPreview(state.selectedVehicle);
             updateHUD();
         }
 
         function setupCombatWeaponBar() {
             const cat = playerEntity ? playerEntity.spec.category : state.selectedVehicle.category;
-            const slot1 = cat === 'jet' ? '20mm Vulcan [1]' : cat === 'tank' ? '120mm APFSDS [1]' : '5-Inch Salvo [1]';
-            const slot2 = cat === 'jet' ? 'AIM-120 AMRAAM [2]' : 'ATGM / Harpoon [2]';
+            const slot1 = cat === 'jet' ? '20mm Vulcan [1]' : cat === 'tank' ? '120mm APFSDS [1]' : cat === 'sub' ? 'Mk-48 Torpedo [1]' : '5-Inch Salvo [1]';
+            const slot2 = cat === 'jet' ? 'AIM-120 AMRAAM [2]' : cat === 'sub' ? 'Sub-Harpoon [2]' : 'ATGM / Harpoon [2]';
+            const elevUp = cat === 'sub' ? 'SURFACE ▲ [E]' : 'ELEV ▲ [E]';
+            const elevDown = cat === 'sub' ? 'DIVE ▼ [Q]' : 'ELEV ▼ [Q]';
             const bar = document.getElementById('combat-weapon-bar');
             bar.innerHTML = `
                 <button onclick="window.__ww3TriggerSlot(1)" class="btn-tactical px-3 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer">${slot1}</button>
@@ -2541,8 +2654,8 @@
                 <button onclick="window.__ww3TriggerSlot(3)" class="btn-tactical px-3 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer">High-Arc Mortar [3]</button>
                 <button onclick="window.__ww3DeployFlares()" class="glass-panel hover:bg-slate-800 px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-300 border border-cyan-400/40 cursor-pointer">✨ FLARES [F]</button>
                 <button onclick="window.__ww3TriggerDisaster()" class="bg-amber-600 hover:bg-amber-500 px-2.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-950 cursor-pointer">🌪 DISASTER (${getTotalOwnedDisasters()}) [G]</button>
-                <button onclick="window.__ww3AdjustElev(0.18)" class="glass-panel hover:bg-slate-800 px-2.5 py-1.5 rounded-xl text-xs font-bold text-sky-300 cursor-pointer">ELEV ▲ [E]</button>
-                <button onclick="window.__ww3AdjustElev(-0.18)" class="glass-panel hover:bg-slate-800 px-2.5 py-1.5 rounded-xl text-xs font-bold text-sky-300 cursor-pointer">ELEV ▼ [Q]</button>
+                <button onclick="window.__ww3AdjustElev(0.18)" class="glass-panel hover:bg-slate-800 px-2.5 py-1.5 rounded-xl text-xs font-bold text-sky-300 cursor-pointer">${elevUp}</button>
+                <button onclick="window.__ww3AdjustElev(-0.18)" class="glass-panel hover:bg-slate-800 px-2.5 py-1.5 rounded-xl text-xs font-bold text-sky-300 cursor-pointer">${elevDown}</button>
                 <button onclick="window.__ww3FireNuke()" class="btn-nuke px-3 py-1.5 rounded-xl text-xs font-bold text-white cursor-pointer">☢ NUKE (${state.nukesOwned}) [N]</button>
             `;
         }
@@ -2583,7 +2696,7 @@
                             <p class="text-[10px] text-slate-400 mt-1">${d.desc}</p>
                         </div>
                         <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
-                            <span class="text-[10px] font-mono-tech text-amber-300">$${d.cost.toLocaleString()} • ${d.radius}m</span>
+                            <span class="text-[10px] font-mono-tech text-amber-300">$${d.cost.toLocaleString()} • ~25% DMG</span>
                             <div class="flex items-center gap-1">
                                 ${count > 0 ? `<button onclick="window.__ww3ArmDisaster('${d.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-cyan-300 cursor-pointer">${isArmed ? 'ARMED' : 'ARM'}</button>` : ''}
                                 <button onclick="window.__ww3BuyDisaster('${d.id}')" class="btn-tactical px-2.5 py-1 rounded text-[10px] font-bold text-white cursor-pointer">BUY</button>
@@ -2600,21 +2713,50 @@
             setupCombatWeaponBar();
         };
 
-        function addGrant() {
+        function addFree5kGrant() {
             sfx.init();
-            state.credits += 2500;
+            state.credits += 5000;
             updateHUD();
-            showToast('+$2,500 Silver Lions Defense Grant Credited!', 'success');
+            showToast('💰 +$5,000 Free Silver Lions Credited!', 'success');
         }
 
         // Bind DOM Buttons
-        document.getElementById('btn-lobby-grant').onclick = addGrant;
+        document.getElementById('btn-lobby-grant').onclick = addFree5kGrant;
+        document.getElementById('hud-btn-grant').onclick = addFree5kGrant;
+        document.getElementById('btn-disaster-grant').onclick = addFree5kGrant;
+
         document.getElementById('btn-mode-easy').onclick = () => setFlightMode('easy');
         document.getElementById('btn-mode-hard').onclick = () => setFlightMode('hard');
         document.getElementById('tab-cat-jet').onclick = () => setCategoryTab('jet');
         document.getElementById('tab-cat-tank').onclick = () => setCategoryTab('tank');
         document.getElementById('tab-cat-ship').onclick = () => setCategoryTab('ship');
+        document.getElementById('tab-cat-sub').onclick = () => setCategoryTab('sub');
         document.getElementById('roster-search').oninput = renderRoster;
+
+        const nameInput = document.getElementById('player-name-input');
+        nameInput.value = state.playerName;
+        nameInput.oninput = () => {
+            const val = nameInput.value.trim();
+            state.playerName = val || state.playerId;
+            updateLobbySquadUI();
+            broadcastNetworkPacket({
+                type: 'hello',
+                id: state.playerId,
+                name: state.playerName,
+                vehicle: state.selectedVehicle,
+                liveryId: state.selectedLiveryId,
+                worldIndex: state.worldIndex,
+                isHost: state.isHost
+            });
+        };
+
+        document.getElementById('btn-new-code').onclick = () => {
+            state.isHost = true;
+            state.remotePeers = {};
+            const code = generateUniqueRoomCode();
+            setupNetworkChannel(code);
+            showToast(`Generated Unique Squad Code: ${code}`, 'success');
+        };
 
         document.getElementById('btn-open-disasters').onclick = () => {
             renderDisastersModal();
@@ -2625,7 +2767,6 @@
             document.getElementById('disasters-modal').classList.remove('hidden');
         };
         document.getElementById('btn-close-disasters').onclick = () => document.getElementById('disasters-modal').classList.add('hidden');
-        document.getElementById('btn-disaster-grant').onclick = addGrant;
         document.getElementById('btn-trigger-disaster-modal').onclick = () => triggerNaturalDisaster();
 
         document.getElementById('btn-open-gamelib').onclick = () => document.getElementById('gamelib-modal').classList.remove('hidden');
@@ -2673,7 +2814,7 @@
         document.getElementById('btn-leave-room').onclick = () => {
             state.isHost = true;
             state.remotePeers = {};
-            const freshCode = 'WW3-' + Math.floor(1000 + Math.random() * 9000);
+            const freshCode = generateUniqueRoomCode();
             setupNetworkChannel(freshCode);
             showToast(`Returned to Solo Host Room ${freshCode}`, 'info');
         };
@@ -2690,6 +2831,7 @@
         window.onload = function () {
             applyWorldTheme(0);
             renderWorldButtons();
+            renderLiverySwatches();
             renderRoster();
             updateHangarPreview(state.selectedVehicle);
             setupNetworkChannel(state.roomCode);
